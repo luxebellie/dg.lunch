@@ -203,20 +203,29 @@ themes = {
 }
 
 
+
 # 테마 선택
 if "theme" not in st.session_state:
+    st.session_state.theme = "🎀"
+
+# 현재 테마가 목록에 없으면 기본 테마로 변경
+if st.session_state.theme not in themes:
     st.session_state.theme = "🎀"
 
 left, right = st.columns([3, 2])
 
 with right:
-    st.session_state.theme = st.selectbox(
+    selected_theme = st.selectbox(
         "୨୧",
         list(themes.keys()),
-        index=list(themes.keys()).index(st.session_state.theme)
+        index=list(themes.keys()).index(st.session_state.theme),
+        key="theme_selector"
     )
 
+st.session_state.theme = selected_theme
+
 t = themes[st.session_state.theme]
+
 
 
 # 테마별 디자인 적용
