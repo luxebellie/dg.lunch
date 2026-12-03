@@ -126,7 +126,7 @@ st.markdown("""
 <div class="hero">
     <div class="decoration">୨୧ ♡ ୨୧ ♡ ୨୧</div>
     <div class="hero-title">두근두근 급식실</div>
-    <div class="hero-sub">LOVELY LUNCH TIME</div>
+    <div class="hero-sub">LUNCH TIME</div>
     <br>
     <div style="color:#829477;font-size:20px;">
         (❁´◡`❁)
