@@ -335,7 +335,7 @@ st.markdown("""
     ꒰ა Have a lovely day ໒꒱
     <br>
     <span style="color:#A66D7C;">
-        made with love ♡
+        made by ♡
     </span>
 </div>
 """, unsafe_allow_html=True)
