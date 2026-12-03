@@ -9,7 +9,7 @@ st.set_page_config(        "오늘 급식 한 줄 리뷰",
         placeholder="오늘 급식은 어땠나요?"
     )
 
-    submit = st.form_submit_button("리뷰 등록하기")
+        submit = st.form_submit_button("리뷰 등록하기")
 
     if submit:
         if review.strip():
