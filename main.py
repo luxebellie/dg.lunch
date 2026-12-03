@@ -1,22 +1,4 @@
 
-# 1. 프로젝트 폴더 만들기
-mkdir lunch-app
-cd lunch-app
-
-# 2. 가상환경 만들기
-python -m venv .venv
-
-# 3. 가상환경 실행
-.\.venv\Scripts\Activate.ps1
-
-# 4. Streamlit 설치
-python -m pip install streamlit
-
-# 5. requirements.txt 만들기
-"streamlit" | Out-File -Encoding utf8 requirements.txt
-
-# 6. main.py 파일 만들기
-@'
 import streamlit as st
 
 st.set_page_config(
@@ -104,7 +86,6 @@ div[data-testid="stProgressBar"] > div > div {
     padding: 25px 10px;
     line-height: 2.2;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -148,11 +129,10 @@ if "hearts" not in st.session_state:
 if "favorite" not in st.session_state:
     st.session_state.favorite = list(menus.keys())[0]
 
-# 메뉴 표시
+# 오늘의 메뉴
 st.header("🍒 Today's Menu")
 
 for menu, image_url in menus.items():
-
     col1, col2, col3 = st.columns([1.2, 3, 1.3])
 
     with col1:
@@ -195,13 +175,12 @@ st.subheader("♡ 메뉴별 인기 현황")
 
 for menu, count in st.session_state.hearts.items():
     st.write(f"{menu} · {count}표")
-
     progress = count / total_hearts if total_hearts > 0 else 0
     st.progress(progress)
 
 st.divider()
 
-# 인기 순위
+# 인기 메뉴 순위
 st.header("🏆 Best Menu")
 
 ranking = sorted(
@@ -222,7 +201,7 @@ for i, (menu, count) in enumerate(ranking, start=1):
 
 st.divider()
 
-# 최애 메뉴
+# 나의 최애 메뉴
 st.header("💌 My Favorite")
 
 favorite = st.selectbox(
@@ -256,7 +235,3 @@ st.markdown("""
     ෆ Have a lovely day ෆ
 </div>
 """, unsafe_allow_html=True)
-'@ | Out-File -Encoding utf8 main.py
-
-# 7. Streamlit 앱 실행
-python -m streamlit run main.py
