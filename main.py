@@ -1,4 +1,99 @@
 
+import streamlit as st
+import random
+import csv
+import io
+from datetime import datetime
+
+st.set_page_config(
+    page_title="두근두근 급식실",
+    page_icon="🎀",
+    layout="centered"
+)
+
+# 테마 모음
+themes = {
+    "🎀": {
+        "bg": "linear-gradient(135deg,#FCEEF3,#F8F6F0,#F7E5EC)",
+        "card": "#FFF9FC",
+        "accent": "#A45E79",
+        "main": "#E9B6C8",
+        "sub": "#829477",
+        "text": "#51404A",
+        "border": "#E8C9D6",
+        "shadow": "0 8px 24px #C58BAA30",
+        "radius": "25px",
+        "font": "'Gowun Dodum', sans-serif",
+        "decoration": "୨୧ ♡ ୨୧ ♡ ୨୧",
+        "subtitle": "LOVELY LUNCH TIME",
+        "pattern": "radial-gradient(#E8B7C555 1px, transparent 1px)",
+        "pattern_size": "18px 18px",
+        "button": "#E8B7C5"
+    },
+    "🕯️": {
+        "bg": "linear-gradient(135deg,#E8DDCA,#F5EFE5,#D9C7AE)",
+        "card": "#FBF6EC",
+        "accent": "#72563B",
+        "main": "#C5A77D",
+        "sub": "#8D8A6B",
+        "text": "#46392D",
+        "border": "#CBB99D",
+        "shadow": "0 9px 25px #765B3A25",
+        "radius": "12px",
+        "font": "'Georgia', serif",
+        "decoration": "✧ ───── ♡ ───── ✧",
+        "subtitle": "THE ELEGANT LUNCH CLUB",
+        "pattern": "linear-gradient(90deg,#C5A77D12 1px,transparent 1px)",
+        "pattern_size": "22px 22px",
+        "button": "#C5A77D"
+    },
+    "🎄": {
+        "bg": "linear-gradient(135deg,#E7EFE5,#F9F2E9,#E7EDE3)",
+        "card": "#FFFDF6",
+        "accent": "#A74748",
+        "main": "#C98283",
+        "sub": "#55765A",
+        "text": "#443D38",
+        "border": "#C8D7C4",
+        "shadow": "0 8px 24px #456B4830",
+        "radius": "22px",
+        "font": "'Georgia', serif",
+        "decoration": "❄ ✧ ୨୧ ✧ ❄",
+        "subtitle": "MERRY LITTLE LUNCH",
+        "pattern": "radial-gradient(#A7474830 1px,transparent 1px)",
+        "pattern_size": "24px 24px",
+        "button": "#A74748"
+    },
+    "🎃": {
+        "bg": "linear-gradient(135deg,#302536,#463247,#292432)",
+        "card": "#49364A",
+        "accent": "#F0AE70",
+        "main": "#C47B48",
+        "sub": "#C0A27C",
+        "text": "#FFF0E1",
+        "border": "#79536C",
+        "shadow": "0 8px 26px #130D1A80",
+        "radius": "16px",
+        "font": "'Georgia', serif",
+        "decoration": "☾ ✧ ♡ ✧ ☽",
+        "subtitle": "A LITTLE SPOOKY LUNCH",
+        "pattern": "radial-gradient(#F0AE7030 1px,transparent 1px)",
+        "pattern_size": "25px 25px",
+        "button": "#C47B48"
+    },
+    "🌸": {
+        "bg": "linear-gradient(135deg,#FFF0F3,#FDE7EF,#F7EAF5)",
+        "card": "#FFFAFC",
+        "accent": "#C47E9A",
+        "main": "#EAB6C9",
+        "sub": "#91A887",
+        "text": "#654B58",
+        "border": "#F0C9D8",
+        "shadow": "0 9px 24px #DBA6BD35",
+        "radius": "30px",
+        "font": "'Gowun Dodum', sans-serif",
+        "decoration": "✿ ୨୧ ♡ ୨୧ ✿",
+        "subtitle": "BLOOMING SPRING",
 st.subheader("୨୧ 인기 현황")
 
 for menu, count in st.session_state.hearts.items():
