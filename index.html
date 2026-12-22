@@ -633,14 +633,14 @@ function getMenuList(text) {
 
 }
 
-async function getMeals(startDate, endDate) {
 
+async function getMeals(startDate, endDate) {
     const url = new URL(API_URL);
 
     url.searchParams.set("Type", "json");
-    url.searchParams.set("ATPT_OFCDC_SC_CODE", OFFICE_CODE);
-    url.searchParams.set("SD_SCHUL_CODE", SCHOOL_CODE);
-    url.searchParams.set("MMEAL_SC_CODE", MEAL_CODE);
+    url.searchParams.set("ATPT_OFCDC_SC_CODE", "B10");
+    url.searchParams.set("SD_SCHUL_CODE", "7010073");
+    url.searchParams.set("MMEAL_SC_CODE", "2");
     url.searchParams.set("MLSV_FROM_YMD", startDate);
     url.searchParams.set("MLSV_TO_YMD", endDate);
 
@@ -650,32 +650,39 @@ async function getMeals(startDate, endDate) {
         throw new Error("급식 API 요청에 실패했습니다.");
     }
 
-    return await response.json();
+    const data = await response.json();
 
+    if (data.RESULT && data.RESULT.CODE === "INFO-200") {
+        return [];
+    }
+
+    if (!data.mealServiceDietInfo ||
+        !data.mealServiceDietInfo[1] ||
+        !data.mealServiceDietInfo[1].row) {
+        return [];
+    }
+
+    return data.mealServiceDietInfo[1].row;
 }
 
 async function loadStatistics() {
-
     const today = getKoreaToday();
 
     const endDate = formatDate(today);
-
     const start = subtractDays(today, 27);
-
     const startDate = formatDate(start);
 
     document.getElementById("period").textContent =
         `${displayDate(startDate)} ~ ${displayDate(endDate)}`;
 
     const allMeals = {};
-
     const totalDays = 28;
     const chunkSize = 5;
 
     let completed = 0;
+    const totalRequests = Math.ceil(totalDays / chunkSize);
 
     for (let i = 0; i < totalDays; i += chunkSize) {
-
         const chunkStart = subtractDays(today, 27 - i);
 
         const chunkEnd = subtractDays(
@@ -687,63 +694,52 @@ async function loadStatistics() {
         const to = formatDate(chunkEnd);
 
         document.getElementById("status").textContent =
-            `급식 데이터 수집 중... ${completed + 1} / 6`;
+            `나이스 급식 데이터 수집 중... ${completed + 1} / ${totalRequests}`;
 
-        const data = await getMeals(from, to);
+        const rows = await getMeals(from, to);
 
-        if (data.mealServiceDietInfo) {
+        rows.forEach(row => {
+            const date = row.MLSV_YMD;
 
-            const rows = data.mealServiceDietInfo[1].row || [];
+            if (!allMeals[date]) {
+                allMeals[date] = {
+                    menus: [],
+                    calories: row.CAL_INFO || "정보 없음"
+                };
+            }
 
-            rows.forEach(row => {
+            const menus = getMenuList(row.DDISH_NM || "");
 
-                const date = row.MLSV_YMD;
-
-                if (!allMeals[date]) {
-                    allMeals[date] = [];
-                }
-
-                const menus = getMenuList(row.DDISH_NM);
-
-                allMeals[date].push(...menus);
-
-            });
-
-        }
+            allMeals[date].menus.push(...menus);
+        });
 
         completed++;
-
     }
 
     calculateStatistics(allMeals);
-
 }
 
 function calculateStatistics(allMeals) {
-
     menuCounts = {};
 
     mealDays = Object.keys(allMeals).length;
 
-    Object.values(allMeals).forEach(menus => {
-
-        menus.forEach(menu => {
-
+    Object.values(allMeals).forEach(day => {
+        day.menus.forEach(menu => {
             if (!menuCounts[menu]) {
                 menuCounts[menu] = 0;
             }
 
             menuCounts[menu]++;
-
         });
-
     });
 
     document.getElementById("mealDays").textContent =
         mealDays;
 
     const sorted = Object.entries(menuCounts)
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+        .sort((a, b) => b[1] - a[1] ||
+            a[0].localeCompare(b[0], "ko"));
 
     document.getElementById("topCount").textContent =
         sorted.length ? sorted[0][1] : "0";
@@ -752,8 +748,8 @@ function calculateStatistics(allMeals) {
 
     document.getElementById("status").textContent =
         `최근 28일 조회 완료 · 총 ${mealDays}일의 급식 데이터 확인`;
-
 }
+
 
 function drawChart(topMenus) {
 
