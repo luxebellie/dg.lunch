@@ -125,6 +125,138 @@
     dateInput.value = getKoreaToday();
     dateInput.addEventListener("change", () => loadMeal(dateInput.value));
     loadMeal(dateInput.value);
+    function addDays(date, days) {
+      const result = new Date(date);
+      result.setUTCDate(result.getUTCDate() + days);
+      return result;
+    }
+
+    const toYMD = date => date.toISOString().slice(0, 10).replaceAll("-", "");
+    const formatYMD = ymd => `${Number(ymd.slice(4, 6))}/${Number(ymd.slice(6))}`;
+    const removeAllergy = name => name.replace(/\s*\([\d.\s]+\)/g, "").trim();
+
+    async function fetchMeals(from, to) {
+      const params = new URLSearchParams({
+        Type: "json",
+        ATPT_OFCDC_SC_CODE: "B10",
+        SD_SCHUL_CODE: "7010073",
+        MMEAL_SC_CODE: "2",
+        MLSV_FROM_YMD: toYMD(from),
+        MLSV_TO_YMD: toYMD(to)
+      });
+
+      const response = await fetch(`${API_URL}?${params}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+
+      if (data.RESULT?.CODE === "INFO-200") return [];
+      if (!data.mealServiceDietInfo) {
+        throw new Error(data.RESULT?.MESSAGE || "알 수 없는 응답");
+      }
+
+      const rows = data.mealServiceDietInfo[1].row;
+      const total = data.mealServiceDietInfo[0].head?.[0]?.list_total_count;
+
+      // 일부만 왔다면 기간을 반으로 나누어 다시 받기
+      if (total > rows.length) {
+        const days = Math.round((to - from) / 86400000);
+        if (days === 0) throw new Error("일부 데이터를 받지 못했습니다.");
+        const middle = addDays(from, Math.floor(days / 2));
+        const first = await fetchMeals(from, middle);
+        const second = await fetchMeals(addDays(middle, 1), to);
+        return [...first, ...second];
+      }
+      return rows;
+    }
+
+    function showDetail(name) {
+      const dates = [...menuDates.get(name)].sort();
+      $("#menuSelect").value = name;
+      $("#detail").textContent =
+        `${name}: ${dates.length}일 나왔어요. (${dates.map(formatYMD).join(", ")})`;
+    }
+
+    function drawChart(ranking) {
+      const top = ranking.slice(0, 10);
+      const max = top[0][1].size;
+
+      for (const [name, dates] of top) {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "bar-row";
+
+        const label = document.createElement("span");
+        label.className = "label";
+        const title = document.createElement("span");
+        title.textContent = name;
+        const count = document.createElement("span");
+        count.textContent = `${dates.size}일`;
+        label.append(title, count);
+
+        const track = document.createElement("span");
+        track.className = "track";
+        const bar = document.createElement("span");
+        bar.className = "bar";
+        bar.style.width = `${(dates.size / max) * 100}%`;
+        track.append(bar);
+
+        row.append(label, track);
+        row.addEventListener("click", () => showDetail(name));
+        $("#chart").append(row);
+      }
+    }
+
+    async function init() {
+      const today = getKoreaToday();
+      const start = addDays(today, -27);
+      $("#period").textContent =
+        `조회 기간: ${formatYMD(toYMD(start))} ~ ${formatYMD(toYMD(today))}`;
+
+      try {
+        const requests = [0, 1, 2, 3].map(week => {
+          const from = addDays(start, week * 7);
+          return fetchMeals(from, addDays(from, 6));
+        });
+        const rows = (await Promise.all(requests)).flat();
+
+        if (rows.length === 0) {
+          $("#status").textContent = "최근 4주 동안 급식 정보가 없어요.";
+          return;
+        }
+
+        const mealDays = new Set();
+        for (const meal of rows) {
+          mealDays.add(meal.MLSV_YMD);
+          for (const raw of meal.DDISH_NM.split(/<br\s*\/?>/i)) {
+            const name = removeAllergy(raw);
+            if (!name) continue;
+            if (!menuDates.has(name)) menuDates.set(name, new Set());
+            menuDates.get(name).add(meal.MLSV_YMD);
+          }
+        }
+
+        const ranking = [...menuDates].sort(
+          (a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0], "ko")
+        );
+
+        $("#mealDays").textContent = `급식이 있었던 날: ${mealDays.size}일`;
+        drawChart(ranking);
+
+        [...menuDates.keys()]
+          .sort((a, b) => a.localeCompare(b, "ko"))
+          .forEach(name => $("#menuSelect").add(new Option(name, name)));
+        $("#menuSelect").addEventListener("change", e => showDetail(e.target.value));
+        showDetail(ranking[0][0]);
+
+        $("#result").hidden = false;
+        $("#status").textContent = "";
+      } catch (error) {
+        console.error(error);
+        $("#status").textContent = "급식 정보를 불러오지 못했어요. 새로고침해 주세요.";
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
