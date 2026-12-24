@@ -20,14 +20,14 @@
   --shadow:0 14px 40px rgba(48,52,42,.08);
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
 body {
   margin:0;
   background:var(--bg);
   color:var(--ink);
   font-family:'Gowun Dodum',sans-serif;
-  transition:background .5s;
+  transition:background .5s,color .5s;
   overflow-x:hidden;
 }
 
@@ -36,6 +36,7 @@ body.spring {
   --accent:#b87983;
   --accent2:#d6a6a0;
   --soft:#f8e7e6;
+  --paper:#fffafa;
 }
 
 body.summer {
@@ -43,6 +44,7 @@ body.summer {
   --accent:#438b91;
   --accent2:#8dc5c4;
   --soft:#dff1ef;
+  --paper:#fbffff;
 }
 
 body.autumn {
@@ -50,6 +52,7 @@ body.autumn {
   --accent:#a96e3e;
   --accent2:#c58b55;
   --soft:#f2e4d2;
+  --paper:#fffaf2;
 }
 
 body.winter {
@@ -57,6 +60,7 @@ body.winter {
   --accent:#607b9b;
   --accent2:#9aafc8;
   --soft:#e1eaf4;
+  --paper:#fbfdff;
 }
 
 body.christmas {
@@ -64,6 +68,7 @@ body.christmas {
   --accent:#496b52;
   --accent2:#a94f4f;
   --soft:#e5eee5;
+  --paper:#fffefa;
 }
 
 body.halloween {
@@ -71,10 +76,80 @@ body.halloween {
   --accent:#76518a;
   --accent2:#d18a49;
   --soft:#e9e0ef;
+  --paper:#fffaff;
 }
 
-button,input,select,textarea { font:inherit; }
-button { cursor:pointer; }
+body.coquette {
+  --bg:#f9edf0;
+  --paper:#fffafd;
+  --ink:#49343d;
+  --muted:#9a7d87;
+  --accent:#b66d86;
+  --accent2:#d69cac;
+  --soft:#f7e2e9;
+  --line:#ecd4dd;
+  --shadow:0 14px 40px rgba(139,87,109,.10);
+}
+
+body.elegant {
+  --bg:#eeece4;
+  --paper:#fffdf7;
+  --ink:#37352c;
+  --muted:#8b8576;
+  --accent:#887044;
+  --accent2:#b59b6b;
+  --soft:#eee8d9;
+  --line:#ded6c4;
+  --shadow:0 14px 40px rgba(66,58,40,.10);
+}
+
+body.cat {
+  --bg:#f4f0eb;
+  --paper:#fffdf9;
+  --ink:#453b34;
+  --muted:#978a7d;
+  --accent:#92745e;
+  --accent2:#c59c7d;
+  --soft:#eee5dc;
+  --line:#e4d8cb;
+}
+
+body.puppy {
+  --bg:#f6eee5;
+  --paper:#fffaf3;
+  --ink:#49382d;
+  --muted:#9b8170;
+  --accent:#9b6747;
+  --accent2:#d19b70;
+  --soft:#f2e2d2;
+  --line:#e8d6c5;
+}
+
+body.monochrome {
+  --bg:#eeeeee;
+  --paper:#ffffff;
+  --ink:#171717;
+  --muted:#777777;
+  --accent:#292929;
+  --accent2:#a94d4d;
+  --soft:#e9e9e9;
+  --line:#d7d7d7;
+  --shadow:0 14px 40px rgba(0,0,0,.08);
+}
+
+body.lavender {
+  --bg:#f2eff8;
+  --paper:#fdfaff;
+  --ink:#42384f;
+  --muted:#93869e;
+  --accent:#8770a5;
+  --accent2:#b7a2d0;
+  --soft:#ebe4f5;
+  --line:#ded4ec;
+}
+
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
 
 .topbar {
   max-width:1180px;
@@ -122,6 +197,7 @@ button { cursor:pointer; }
   border-radius:999px;
   padding:9px 13px;
   color:var(--ink);
+  max-width:180px;
 }
 
 .hero {
@@ -209,6 +285,128 @@ button { cursor:pointer; }
   padding:7px 12px;
 }
 
+.daily-message {
+  max-width:1132px;
+  margin:25px auto;
+  padding:35px 25px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:25px;
+  box-shadow:var(--shadow);
+  animation:rise .7s ease;
+}
+
+.message-decoration {
+  position:absolute;
+  right:25px;
+  top:10px;
+  font-size:65px;
+  color:var(--accent);
+  opacity:.12;
+}
+
+.message-label {
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--accent);
+}
+
+.daily-message h2 {
+  font-family:'Noto Serif KR',serif;
+  margin:13px 0 20px;
+}
+
+#dailyQuote {
+  font-family:'Noto Serif KR',serif;
+  font-size:clamp(19px,3vw,27px);
+  line-height:1.7;
+  color:var(--accent);
+}
+
+#quoteTranslation {
+  color:var(--muted);
+  font-size:13px;
+  margin:12px auto;
+  line-height:1.8;
+}
+
+.quote-language {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:20px;
+}
+
+.quote-language button {
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--accent);
+  border-radius:30px;
+  padding:8px 12px;
+  font-size:11px;
+}
+
+.quote-language button:hover {
+  background:var(--accent);
+  color:white;
+}
+
+.quote-refresh {
+  margin-top:17px;
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  font-size:12px;
+}
+
+.daily-extra {
+  max-width:1132px;
+  margin:20px auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.extra-card {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+
+.extra-card h3 {
+  font-family:'Noto Serif KR',serif;
+}
+
+.extra-card p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.mood-buttons {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.mood-buttons button {
+  border:0;
+  background:var(--soft);
+  border-radius:13px;
+  padding:10px;
+  font-size:21px;
+  transition:.2s;
+}
+
+.mood-buttons button:hover {
+  transform:translateY(-4px) scale(1.1);
+}
+
 main {
   max-width:1180px;
   margin:auto;
@@ -244,9 +442,7 @@ main {
   animation:rise .4s ease;
 }
 
-.panel.active {
-  display:block;
-}
+.panel.active {display:block}
 
 .grid {
   display:grid;
@@ -262,7 +458,7 @@ main {
 
 .card {
   background:var(--paper);
-  border:1px solid rgba(255,255,255,.8);
+  border:1px solid var(--line);
   border-radius:22px;
   padding:23px;
   box-shadow:var(--shadow);
@@ -343,9 +539,7 @@ textarea {
   transition:.2s;
 }
 
-.heart:hover {
-  transform:scale(1.18);
-}
+.heart:hover {transform:scale(1.18)}
 
 .heart.done {
   background:var(--accent2);
@@ -441,6 +635,7 @@ textarea {
   justify-content:space-between;
   align-items:center;
   margin-bottom:15px;
+  gap:8px;
 }
 
 .calendar-grid {
@@ -490,9 +685,7 @@ textarea {
   margin:9px 0;
 }
 
-.review small {
-  color:var(--muted);
-}
+.review small {color:var(--muted)}
 
 .review p {
   margin:7px 0 0;
@@ -605,16 +798,18 @@ textarea {
 }
 
 @media(max-width:760px) {
-  .grid,.two-col {grid-template-columns:1fr}
+  .grid,.two-col,.daily-extra {grid-template-columns:1fr}
   .hero-card {padding:27px 22px}
   main {padding:0 16px 50px}
   .hero {padding:0 16px}
   .topbar {padding:16px}
+  .daily-message,.daily-extra {margin-left:16px;margin-right:16px}
 }
 
 @media(max-width:420px) {
   .menu-list {grid-template-columns:1fr}
   .hero h1 {font-size:30px}
+  .theme-select {max-width:145px;font-size:11px}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -638,12 +833,18 @@ textarea {
   </div>
 
   <select class="theme-select" id="themeSelect">
-    <option value="spring">🌸 봄</option>
-    <option value="summer">🫧 여름</option>
-    <option value="autumn">🍂 가을</option>
-    <option value="winter">❄️ 겨울</option>
-    <option value="christmas">🎄 크리스마스</option>
-    <option value="halloween">🎃 할로윈</option>
+    <option value="spring">🌸 Spring</option>
+    <option value="summer">🫧 Summer</option>
+    <option value="autumn">🍂 Autumn</option>
+    <option value="winter">❄️ Winter</option>
+    <option value="christmas">🎄 Christmas</option>
+    <option value="halloween">🎃 Halloween</option>
+    <option value="coquette">🎀 Coquette</option>
+    <option value="elegant">🕯️ Elegant</option>
+    <option value="cat">🐱 Cat</option>
+    <option value="puppy">🐶 Puppy</option>
+    <option value="monochrome">🖤 Monochrome</option>
+    <option value="lavender">💜 Lavender</option>
   </select>
 </header>
 
@@ -652,12 +853,51 @@ textarea {
     <div class="eyebrow">A LITTLE JOY IN EVERY MEAL</div>
     <h1>오늘의 급식,<br>작은 설렘 한 접시.</h1>
     <p>오늘은 어떤 맛있는 메뉴가 기다리고 있을까요?</p>
-
     <div class="hero-date">
       <span class="date-pill" id="todayLabel">오늘의 점심</span>
       <button class="btn" onclick="showTab('meal')">오늘 급식 보기</button>
       <button class="btn ghost" onclick="shareMeal()">급식 공유 ↗</button>
     </div>
+  </div>
+</section>
+
+<section class="daily-message">
+  <div class="message-decoration">୨୧</div>
+  <div class="message-label">A LITTLE MESSAGE FOR YOU</div>
+  <h2>오늘의 한마디 💌</h2>
+  <div id="dailyQuote"></div>
+  <div id="quoteTranslation"></div>
+
+  <div class="quote-language">
+    <button onclick="changeQuoteLanguage('ko')">🇰🇷 한국어</button>
+    <button onclick="changeQuoteLanguage('en')">🇬🇧 English</button>
+    <button onclick="changeQuoteLanguage('es')">🇪🇸 Español</button>
+    <button onclick="changeQuoteLanguage('ja')">🇯🇵 日本語</button>
+  </div>
+
+  <button class="quote-refresh" onclick="newQuote()">
+    새로운 한마디 ↻
+  </button>
+</section>
+
+<section class="daily-extra">
+  <div class="extra-card">
+    <h3>🌷 오늘의 기분</h3>
+    <p>오늘 하루는 어떤가요?</p>
+    <div class="mood-buttons">
+      <button onclick="saveMood('🥰')">🥰</button>
+      <button onclick="saveMood('😊')">😊</button>
+      <button onclick="saveMood('😌')">😌</button>
+      <button onclick="saveMood('🥱')">🥱</button>
+      <button onclick="saveMood('🌧️')">🌧️</button>
+    </div>
+    <p id="moodResult"></p>
+  </div>
+
+  <div class="extra-card">
+    <h3>🎲 오늘의 랜덤 미션</h3>
+    <p id="missionText">오늘의 작은 미션을 뽑아 보세요!</p>
+    <button class="btn" onclick="newMission()">미션 뽑기 ✨</button>
   </div>
 </section>
 
@@ -674,11 +914,8 @@ textarea {
   <button class="tab" data-tab="nutrition">✿ 영양 정보</button>
 </nav>
 
-<!-- 오늘 급식 -->
 <section class="panel active" id="panel-meal">
-
   <div class="grid">
-
     <div class="card">
       <div class="card-head">
         <div>
@@ -688,174 +925,98 @@ textarea {
         <span class="date-pill">♡ 맛있는 하루</span>
       </div>
 
-      <div>
-        <button class="btn ghost small" onclick="shiftDate(-1)">←</button>
-        <input type="date" id="mealDate">
-        <button class="btn ghost small" onclick="shiftDate(1)">→</button>
-        <button class="btn small" onclick="setToday()">오늘</button>
-      </div>
+      <button class="btn ghost small" onclick="shiftDate(-1)">←</button>
+      <input type="date" id="mealDate">
+      <button class="btn ghost small" onclick="shiftDate(1)">→</button>
+      <button class="btn small" onclick="setToday()">오늘</button>
 
       <div style="height:17px"></div>
-
       <div id="mealContent">
         <div class="empty">급식 정보를 불러오는 중이에요…</div>
       </div>
-
-      <p class="section-note">
-        메뉴에 하트를 눌러 오늘의 인기 메뉴를 만들어 보세요.
-      </p>
+      <p class="section-note">메뉴에 하트를 눌러 오늘의 인기 메뉴를 만들어 보세요.</p>
     </div>
 
     <div>
       <div class="card">
-        <div class="card-head">
-          <h2>오늘의 한눈에 보기</h2>
-          ✧
-        </div>
-
+        <div class="card-head"><h2>오늘의 한눈에 보기</h2>✧</div>
         <div class="stat-grid">
-          <div class="stat">
-            <span>오늘의 메뉴</span>
-            <b id="menuCount">—</b>
-          </div>
-
-          <div class="stat">
-            <span>총 열량</span>
-            <b id="calorieValue">—</b>
-          </div>
-
-          <div class="stat">
-            <span>받은 하트</span>
-            <b id="todayHearts">0</b>
-          </div>
-
-          <div class="stat">
-            <span>내가 찜한 메뉴</span>
-            <b id="favoriteCount">0</b>
-          </div>
+          <div class="stat"><span>오늘의 메뉴</span><b id="menuCount">—</b></div>
+          <div class="stat"><span>총 열량</span><b id="calorieValue">—</b></div>
+          <div class="stat"><span>받은 하트</span><b id="todayHearts">0</b></div>
+          <div class="stat"><span>내가 찜한 메뉴</span><b id="favoriteCount">0</b></div>
         </div>
       </div>
 
       <div class="card">
         <h2>오늘의 메뉴 추천 ✿</h2>
-        <div id="randomPick" class="empty">
-          메뉴를 불러오면 추천해 드릴게요.
-        </div>
-        <button class="btn ghost" style="width:100%;margin-top:12px"
-          onclick="randomMenu()">다른 메뉴 추천받기 ↻</button>
+        <div id="randomPick" class="empty">메뉴를 불러오면 추천해 드릴게요.</div>
+        <button class="btn ghost" style="width:100%;margin-top:12px" onclick="randomMenu()">다른 메뉴 추천받기 ↻</button>
       </div>
     </div>
-
   </div>
 
   <div class="card">
     <h2>오늘의 인기 메뉴</h2>
-    <div id="todayRanking" class="section-note">
-      하트 기록을 불러오는 중이에요.
-    </div>
+    <div id="todayRanking" class="section-note">하트 기록을 불러오는 중이에요.</div>
   </div>
-
 </section>
 
-<!-- 캘린더 -->
 <section class="panel" id="panel-calendar">
   <div class="card">
     <h2>급식 캘린더 🗓</h2>
-
     <div class="calendar-head">
       <button class="btn ghost small" onclick="changeMonth(-1)">← 이전 달</button>
       <h2 id="calendarTitle"></h2>
       <button class="btn ghost small" onclick="changeMonth(1)">다음 달 →</button>
     </div>
-
     <div class="calendar-grid" id="calendarGrid"></div>
-
-    <p class="section-note">
-      날짜를 누르면 해당 날짜의 급식 메뉴를 확인할 수 있어요.
-    </p>
+    <p class="section-note">날짜를 누르면 해당 날짜의 급식 메뉴를 확인할 수 있어요.</p>
   </div>
 </section>
 
-<!-- 월간 랭킹 -->
 <section class="panel" id="panel-monthly">
   <div class="card">
     <h2>이달의 인기 메뉴 🏆</h2>
     <input type="month" id="rankMonth">
-
-    <p class="section-note">
-      선택한 달의 날짜별 구글 시트 하트 기록을 합산합니다.
-    </p>
-
-    <div id="monthlyRanking" class="empty">
-      월간 기록을 불러오려면 달을 선택해 주세요.
-    </div>
+    <p class="section-note">선택한 달의 날짜별 구글 시트 하트 기록을 합산합니다.</p>
+    <div id="monthlyRanking" class="empty">월간 기록을 불러오려면 달을 선택해 주세요.</div>
   </div>
 </section>
 
-<!-- 도감 -->
 <section class="panel" id="panel-book">
   <div class="card">
     <h2>나의 급식 도감 📚</h2>
-    <p class="section-note">
-      급식에서 만난 메뉴가 자동으로 도감에 쌓여요.
-    </p>
-
+    <p class="section-note">급식에서 만난 메뉴가 자동으로 도감에 쌓여요.</p>
     <span class="date-pill" id="bookCount">0개 수집</span>
     <div id="bookItems" style="margin-top:15px"></div>
   </div>
 </section>
 
-<!-- 월드컵 -->
 <section class="panel" id="panel-cup">
   <div class="card">
     <h2>급식 월드컵 ⚔️</h2>
-    <p class="section-note">
-      두 메뉴 중 더 마음에 드는 메뉴를 골라 우승 메뉴를 정해 보세요.
-    </p>
-
-    <div id="tournamentArea" class="empty">
-      오늘 급식을 먼저 불러와 주세요.
-    </div>
+    <p class="section-note">두 메뉴 중 더 마음에 드는 메뉴를 골라 우승 메뉴를 정해 보세요.</p>
+    <div id="tournamentArea" class="empty">오늘 급식을 먼저 불러와 주세요.</div>
   </div>
 </section>
 
-<!-- 통계 -->
 <section class="panel" id="panel-stats">
   <div class="two-col">
-
     <div class="card">
       <h2>나의 급식 통계 ✦</h2>
-
       <div class="stat-grid">
-        <div class="stat">
-          <span>도감 메뉴 수</span>
-          <b id="statBook">0</b>
-        </div>
-
-        <div class="stat">
-          <span>하트 누른 횟수</span>
-          <b id="statHearts">0</b>
-        </div>
-
-        <div class="stat">
-          <span>작성한 리뷰</span>
-          <b id="statReviews">0</b>
-        </div>
-
-        <div class="stat">
-          <span>월드컵 우승 횟수</span>
-          <b id="statCup">0</b>
-        </div>
+        <div class="stat"><span>도감 메뉴 수</span><b id="statBook">0</b></div>
+        <div class="stat"><span>하트 누른 횟수</span><b id="statHearts">0</b></div>
+        <div class="stat"><span>작성한 리뷰</span><b id="statReviews">0</b></div>
+        <div class="stat"><span>월드컵 우승 횟수</span><b id="statCup">0</b></div>
       </div>
     </div>
 
     <div class="card">
       <h2>내가 좋아하는 메뉴 ♡</h2>
-      <div id="favoriteList" class="section-note">
-        아직 찜한 메뉴가 없어요.
-      </div>
+      <div id="favoriteList" class="section-note">아직 찜한 메뉴가 없어요.</div>
     </div>
-
   </div>
 
   <div class="card">
@@ -864,18 +1025,11 @@ textarea {
   </div>
 </section>
 
-<!-- 리뷰 -->
 <section class="panel" id="panel-review">
   <div class="card">
     <h2>오늘의 급식 리뷰 ♡</h2>
-
-    <p class="section-note">
-      오늘 먹은 급식에 대한 감상을 기록해 보세요.
-    </p>
-
-    <input type="text" id="reviewName"
-      maxlength="24" placeholder="닉네임 (선택)"
-      style="width:100%;margin-bottom:9px">
+    <p class="section-note">오늘 먹은 급식에 대한 감상을 기록해 보세요.</p>
+    <input type="text" id="reviewName" maxlength="24" placeholder="닉네임 (선택)" style="width:100%;margin-bottom:9px">
 
     <select id="reviewRating" style="width:100%;margin-bottom:9px">
       <option value="5">★★★★★ 아주 맛있었어요</option>
@@ -885,70 +1039,43 @@ textarea {
       <option value="1">★☆☆☆☆ 다음엔 더 맛있길!</option>
     </select>
 
-    <textarea id="reviewText"
-      maxlength="240"
-      placeholder="오늘 급식은 어땠나요?"></textarea>
-
-    <button class="btn" style="margin-top:10px"
-      onclick="addReview()">리뷰 등록하기</button>
-
+    <textarea id="reviewText" maxlength="240" placeholder="오늘 급식은 어땠나요?"></textarea>
+    <button class="btn" style="margin-top:10px" onclick="addReview()">리뷰 등록하기</button>
     <div id="reviewList" style="margin-top:16px"></div>
   </div>
 </section>
 
-<!-- 영양 -->
 <section class="panel" id="panel-nutrition">
   <div class="card">
     <h2>오늘의 영양 정보 ✿</h2>
-
-    <div id="nutritionContent" class="empty">
-      급식 정보를 불러오면 영양 정보가 표시됩니다.
-    </div>
-
-    <p class="section-note">
-      나이스에서 제공하는 영양 정보를 표시합니다.
-    </p>
+    <div id="nutritionContent" class="empty">급식 정보를 불러오면 영양 정보가 표시됩니다.</div>
+    <p class="section-note">나이스에서 제공하는 영양 정보를 표시합니다.</p>
   </div>
 </section>
 
-<div class="footer">
-  ୨୧ 두근두근 급식실 · 오늘의 점심이 작은 행복이 되기를 ♡
-</div>
-
+<div class="footer">୨୧ 두근두근 급식실 · 오늘의 점심이 작은 행복이 되기를 ♡</div>
 </main>
 
 <div class="toast" id="toast"></div>
 
 <script>
-// ─────────────────────────────────────
-// 1. 나이스 급식 API 설정
-// ─────────────────────────────────────
+const NEIS_URL="https://open.neis.go.kr/hub/mealServiceDietInfo";
 
-const NEIS_URL =
-"https://open.neis.go.kr/hub/mealServiceDietInfo";
-
-const NEIS_PARAMS = {
+const NEIS_PARAMS={
   Type:"json",
   ATPT_OFCDC_SC_CODE:"B10",
   SD_SCHUL_CODE:"7010073",
   MMEAL_SC_CODE:"2"
 };
 
-// ─────────────────────────────────────
-// 2. 구글 시트 설정
-// ─────────────────────────────────────
-
-const SHEET_URL =
-"https://script.google.com/macros/s/AKfycbwUBTAbzl8sYfzhsPDPKUmjioV9e4QzTMiFoIwPw1SKqKjmJIt7zJG9SYqjUCBoM6Gx/exec";
-
-// 기존 구글 시트 연결 함수
+const SHEET_URL="https://script.google.com/macros/s/AKfycbwUBTAbzl8sYfzhsPDPKUmjioV9e4QzTMiFoIwPw1SKqKjmJIt7zJG9SYqjUCBoM6Gx/exec";
 
 async function callSheet(values) {
   const notice = document.getElementById("sheetNotice") || document.createElement("p");
   notice.id = "sheetNotice";
   notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
   document.body.prepend(notice);
-  if (values.menu) { notice.textContent = ""; document.body.inert = true; }   // 저장하는 동안 두 번 눌리지 않게 잠근다
+  if (values.menu) { notice.textContent = ""; document.body.inert = true; }
   let result;
   try {
     result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
@@ -960,91 +1087,54 @@ async function callSheet(values) {
   return { counts: {}, ...result };
 }
 
-// ─────────────────────────────────────
-// 3. 기본 상태
-// ─────────────────────────────────────
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+const todayKST=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
 
-const todayKST = () =>
-  new Intl.DateTimeFormat("sv-SE", {
-    timeZone:"Asia/Seoul"
-  }).format(new Date());
+const toYmd=date=>date.replaceAll("-","");
 
-const toYmd = date => date.replaceAll("-","");
-
-const loadJSON = (key,fallback) => {
+const loadJSON=(key,fallback)=>{
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    return JSON.parse(localStorage.getItem(key))??fallback;
   } catch {
     return fallback;
   }
 };
 
-const saveJSON = (key,value) =>
-  localStorage.setItem(key,JSON.stringify(value));
+const saveJSON=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 
-let currentMeal = null;
-let currentCounts = {};
-
-let calendarCursor =
-  new Date(todayKST()+"T12:00:00");
-
-let knownMeals =
-  loadJSON("dd_meal_book",{});
-
-let favorites =
-  loadJSON("dd_favorites",[]);
-
-let reviews =
-  loadJSON("dd_reviews",[]);
-
-let personalHearts =
-  loadJSON("dd_personal_hearts",0);
-
-let cupWins =
-  loadJSON("dd_cup_wins",0);
-
-let cupRound = [];
-let cupMatches = 0;
-
-// ─────────────────────────────────────
-// 4. 공통 기능
-// ─────────────────────────────────────
+let currentMeal=null;
+let currentCounts={};
+let calendarCursor=new Date(todayKST()+"T12:00:00");
+let knownMeals=loadJSON("dd_meal_book",{});
+let favorites=loadJSON("dd_favorites",[]);
+let reviews=loadJSON("dd_reviews",[]);
+let personalHearts=loadJSON("dd_personal_hearts",0);
+let cupWins=loadJSON("dd_cup_wins",0);
+let cupRound=[];
+let currentCupPair=[];
+let cupMatches=0;
 
 function toast(message) {
   const el=$("toast");
   el.textContent=message;
   el.classList.add("show");
-
-  setTimeout(()=>{
-    el.classList.remove("show");
-  },2300);
+  setTimeout(()=>el.classList.remove("show"),2300);
 }
 
 function escapeHTML(text) {
   return String(text).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
 
 function showTab(name) {
   document.querySelectorAll(".tab").forEach(button=>{
-    button.classList.toggle(
-      "active",
-      button.dataset.tab===name
-    );
+    button.classList.toggle("active",button.dataset.tab===name);
   });
 
   document.querySelectorAll(".panel").forEach(panel=>{
-    panel.classList.toggle(
-      "active",
-      panel.id==="panel-"+name
-    );
+    panel.classList.toggle("active",panel.id==="panel-"+name);
   });
 
   if(name==="calendar") renderCalendar();
@@ -1056,48 +1146,26 @@ function showTab(name) {
 }
 
 document.querySelectorAll(".tab").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showTab(button.dataset.tab);
-  });
+  button.addEventListener("click",()=>showTab(button.dataset.tab));
 });
 
-// ─────────────────────────────────────
-// 5. 나이스 급식 불러오기
-// ─────────────────────────────────────
-
 async function fetchMeal(ymd) {
+  const params=new URLSearchParams({...NEIS_PARAMS,MLSV_YMD:ymd});
+  const response=await fetch(NEIS_URL+"?"+params.toString());
 
-  const params = new URLSearchParams({
-    ...NEIS_PARAMS,
-    MLSV_YMD:ymd
-  });
+  if(!response.ok) throw new Error("나이스 연결 실패");
 
-  const response = await fetch(
-    NEIS_URL+"?"+params.toString()
-  );
+  const data=await response.json();
 
-  if(!response.ok) {
-    throw new Error("나이스 연결 실패");
-  }
+  if(data.RESULT&&data.RESULT.CODE==="INFO-200") return null;
 
-  const data = await response.json();
-
-  if(data.RESULT && data.RESULT.CODE==="INFO-200") {
-    return null;
-  }
-
-  const row =
-    data.mealServiceDietInfo?.[1]?.row?.[0];
-
+  const row=data.mealServiceDietInfo?.[1]?.row?.[0];
   if(!row) return null;
 
-  const raw=(row.DDISH_NM||"")
-    .replace(/<br\s*\/?>/gi,"\n");
+  const raw=(row.DDISH_NM||"").replace(/<br\s*\/?>/gi,"\n");
 
   const menus=raw.split("\n")
-    .map(menu=>
-      menu.replace(/\([0-9.,\s]*\)/g,"").trim()
-    )
+    .map(menu=>menu.replace(/\([0-9.,\s]*\)/g,"").trim())
     .filter(Boolean);
 
   return {
@@ -1110,79 +1178,44 @@ async function fetchMeal(ymd) {
 }
 
 async function loadMeal(date) {
-
   $("mealDate").value=date;
-
-  $("mealContent").innerHTML =
-    '<div class="empty">급식 정보를 불러오는 중이에요… ✧</div>';
-
-  $("todayLabel").textContent =
-    date===todayKST()
-    ?"오늘의 점심"
-    :date.replaceAll("-",".")+" 점심";
+  $("mealContent").innerHTML='<div class="empty">급식 정보를 불러오는 중이에요… ✧</div>';
+  $("todayLabel").textContent=date===todayKST()?"오늘의 점심":date.replaceAll("-",".")+" 점심";
 
   try {
-
     const meal=await fetchMeal(toYmd(date));
-
     currentMeal=meal;
 
     if(!meal) {
-
-      $("mealContent").innerHTML =
-        '<div class="empty">이 날짜에는 등록된 점심 급식이 없어요.<br>다른 날짜를 선택해 주세요 ♡</div>';
-
+      $("mealContent").innerHTML='<div class="empty">이 날짜에는 등록된 점심 급식이 없어요.<br>다른 날짜를 선택해 주세요 ♡</div>';
       $("menuCount").textContent="0";
       $("calorieValue").textContent="—";
-
-      $("nutritionContent").innerHTML =
-        '<div class="empty">영양 정보가 없습니다.</div>';
-
-      $("todayRanking").textContent=
-        "급식이 없는 날이에요.";
-
+      $("nutritionContent").innerHTML='<div class="empty">영양 정보가 없습니다.</div>';
+      $("todayRanking").textContent="급식이 없는 날이에요.";
       return;
     }
 
-    knownMeals[date]=[
-      ...new Set([
-        ...(knownMeals[date]||[]),
-        ...meal.menus
-      ])
-    ];
-
+    knownMeals[date]=[...new Set([...(knownMeals[date]||[]),...meal.menus])];
     saveJSON("dd_meal_book",knownMeals);
-
     renderMeal(meal);
 
   } catch(error) {
-
     currentMeal=null;
-
-    $("mealContent").innerHTML =
-      '<div class="empty">급식 정보를 불러오지 못했어요.<br>인터넷 연결이나 나이스 API 상태를 확인해 주세요.</div>';
-
+    $("mealContent").innerHTML='<div class="empty">급식 정보를 불러오지 못했어요.<br>인터넷 연결이나 나이스 API 상태를 확인해 주세요.</div>';
     toast("급식 정보를 불러오지 못했어요.");
   }
 }
 
 function renderMeal(meal) {
-
   $("mealContent").innerHTML=`
     <div class="menu-list">
       ${meal.menus.map((menu,index)=>`
-        <div class="menu-item"
-          style="animation-delay:${index*45}ms">
-
+        <div class="menu-item" style="animation-delay:${index*45}ms">
           <span>${escapeHTML(menu)}</span>
-
-          <button class="heart"
-            data-menu="${escapeHTML(menu)}">♡</button>
-
+          <button class="heart" data-menu="${escapeHTML(menu)}">♡</button>
         </div>
       `).join("")}
     </div>
-
     <div style="margin-top:16px;display:flex;justify-content:space-between">
       <span class="section-note">오늘의 총 열량</span>
       <span class="calorie">${escapeHTML(meal.calorie||"정보 없음")}</span>
@@ -1190,16 +1223,10 @@ function renderMeal(meal) {
   `;
 
   $("menuCount").textContent=meal.menus.length+"개";
-
-  $("calorieValue").textContent=
-    meal.calorie
-    ?meal.calorie.replace(/\s/g,"")
-    :"—";
+  $("calorieValue").textContent=meal.calorie?meal.calorie.replace(/\s/g,""):"—";
 
   document.querySelectorAll(".heart").forEach(button=>{
-    button.addEventListener("click",()=>{
-      addHeart(button.dataset.menu,button);
-    });
+    button.addEventListener("click",()=>addHeart(button.dataset.menu,button));
   });
 
   renderNutrition(meal);
@@ -1209,26 +1236,26 @@ function renderMeal(meal) {
   randomMenu();
 }
 
-// ─────────────────────────────────────
-// 6. 하트 저장
-// ─────────────────────────────────────
+function shiftDate(amount) {
+  const date=new Date($("mealDate").value+"T12:00:00");
+  date.setDate(date.getDate()+amount);
+  loadMeal(date.toLocaleDateString("sv-SE"));
+}
+
+function setToday() {
+  loadMeal(todayKST());
+}
+
+$("mealDate").addEventListener("change",event=>loadMeal(event.target.value));
 
 async function addHeart(menu,button) {
-
   if(!currentMeal) return;
-
   button.disabled=true;
 
   try {
+    const result=await callSheet({date:toYmd(currentMeal.date),menu:menu});
 
-    const result=await callSheet({
-      date:toYmd(currentMeal.date),
-      menu:menu
-    });
-
-    if(result.ok===false) {
-      throw new Error(result.error);
-    }
+    if(result.ok===false) throw new Error(result.error);
 
     button.classList.add("done");
     button.textContent="♥";
@@ -1237,18 +1264,13 @@ async function addHeart(menu,button) {
     saveJSON("dd_personal_hearts",personalHearts);
 
     toast("하트를 보냈어요! ♡");
-
     await loadTodayCounts();
     renderStats();
 
   } catch(error) {
-
     toast("하트를 저장하지 못했어요. 시트 연결을 확인해 주세요.");
-
   } finally {
-
     button.disabled=false;
-
   }
 }
 
@@ -1258,27 +1280,19 @@ async function readCounts(date) {
 }
 
 async function loadTodayCounts() {
-
   if(!currentMeal) return;
 
-  currentCounts=await readCounts(
-    toYmd(currentMeal.date)
-  );
+  currentCounts=await readCounts(toYmd(currentMeal.date));
 
-  const total=Object.values(currentCounts)
-    .reduce((a,b)=>a+(Number(b)||0),0);
-
+  const total=Object.values(currentCounts).reduce((a,b)=>a+(Number(b)||0),0);
   $("todayHearts").textContent=total;
 
   const sorted=Object.entries(currentCounts)
     .sort((a,b)=>Number(b[1])-Number(a[1]))
     .slice(0,5);
 
-  $("todayRanking").innerHTML=
-    sorted.length
-    ?sorted.map(([name,count],index)=>
-      rankHTML(name,count,index,sorted[0][1])
-    ).join("")
+  $("todayRanking").innerHTML=sorted.length
+    ?sorted.map(([name,count],index)=>rankHTML(name,count,index,sorted[0][1])).join("")
     :"아직 하트 기록이 없어요. 첫 번째 하트를 보내 보세요!";
 
   document.querySelectorAll(".heart").forEach(button=>{
@@ -1290,102 +1304,45 @@ async function loadTodayCounts() {
 }
 
 function rankHTML(name,count,index,max) {
-
-  const width=Math.max(
-    4,
-    Number(count)/Math.max(1,Number(max))*100
-  );
-
+  const width=Math.max(4,Number(count)/Math.max(1,Number(max))*100);
   return `
     <div class="rank-row">
       <div class="rank-no">${index+1}</div>
-
       <div>
         <strong>${escapeHTML(name)}</strong>
-        <div class="bar">
-          <i style="width:${width}%"></i>
-        </div>
+        <div class="bar"><i style="width:${width}%"></i></div>
       </div>
-
       <b>${Number(count)||0} ♡</b>
     </div>
   `;
 }
 
-// ─────────────────────────────────────
-// 7. 날짜 변경
-// ─────────────────────────────────────
-
-function shiftDate(amount) {
-
-  const date=new Date(
-    $("mealDate").value+"T12:00:00"
-  );
-
-  date.setDate(date.getDate()+amount);
-
-  loadMeal(date.toLocaleDateString("sv-SE"));
-}
-
-function setToday() {
-  loadMeal(todayKST());
-}
-
-$("mealDate").addEventListener("change",event=>{
-  loadMeal(event.target.value);
-});
-
-// ─────────────────────────────────────
-// 8. 랜덤 메뉴 추천
-// ─────────────────────────────────────
-
 function randomMenu() {
-
   if(!currentMeal?.menus?.length) return;
 
-  const menu=currentMeal.menus[
-    Math.floor(Math.random()*currentMeal.menus.length)
-  ];
+  const menu=currentMeal.menus[Math.floor(Math.random()*currentMeal.menus.length)];
 
   $("randomPick").innerHTML=`
-    <div style="font-size:21px;color:var(--accent)">
-      ${escapeHTML(menu)}
-    </div>
-    <p class="section-note">
-      오늘은 이 메뉴에 도전해 보는 건 어때요?
-    </p>
+    <div style="font-size:21px;color:var(--accent)">${escapeHTML(menu)}</div>
+    <p class="section-note">오늘은 이 메뉴에 도전해 보는 건 어때요?</p>
   `;
 }
 
-// ─────────────────────────────────────
-// 9. 영양 정보
-// ─────────────────────────────────────
-
 function renderNutrition(meal) {
-
   const raw=meal.nutrition||"";
 
   if(!raw) {
-    $("nutritionContent").innerHTML=
-      '<div class="empty">나이스에서 제공하는 영양 정보가 없는 날짜예요.</div>';
+    $("nutritionContent").innerHTML='<div class="empty">나이스에서 제공하는 영양 정보가 없는 날짜예요.</div>';
     return;
   }
 
-  const items=raw.split(/<br\s*\/?>|\n/gi)
-    .map(item=>item.trim())
-    .filter(Boolean);
+  const items=raw.split(/<br\s*\/?>|\n/gi).map(item=>item.trim()).filter(Boolean);
 
   $("nutritionContent").innerHTML=`
     <div class="nutrition-grid">
       ${items.map(item=>{
         const parts=item.split(":");
-
-        return `
-          <div class="nutrient">
-            ${escapeHTML(parts[0]||"영양 정보")}
-            <b>${escapeHTML(parts.slice(1).join(":").trim()||"—")}</b>
-          </div>
-        `;
+        return `<div class="nutrient">${escapeHTML(parts[0]||"영양 정보")}<b>${escapeHTML(parts.slice(1).join(":").trim()||"—")}</b></div>`;
       }).join("")}
     </div>
   `;
@@ -1394,57 +1351,37 @@ function renderNutrition(meal) {
     $("nutritionContent").innerHTML+=`
       <details style="margin-top:14px">
         <summary>원산지 정보 보기</summary>
-        <p class="section-note">
-          ${escapeHTML(meal.origin.replace(/<br\s*\/?>/gi," · "))}
-        </p>
+        <p class="section-note">${escapeHTML(meal.origin.replace(/<br\s*\/?>/gi," · "))}</p>
       </details>
     `;
   }
 }
 
-// ─────────────────────────────────────
-// 10. 캘린더
-// ─────────────────────────────────────
-
 function changeMonth(amount) {
-  calendarCursor.setMonth(
-    calendarCursor.getMonth()+amount
-  );
+  calendarCursor.setMonth(calendarCursor.getMonth()+amount);
   renderCalendar();
 }
 
-async function renderCalendar() {
-
+function renderCalendar() {
   const year=calendarCursor.getFullYear();
   const month=calendarCursor.getMonth();
 
-  $("calendarTitle").textContent=
-    `${year}년 ${month+1}월`;
+  $("calendarTitle").textContent=`${year}년 ${month+1}월`;
 
   const first=new Date(year,month,1);
   const last=new Date(year,month+1,0);
 
-  let html=["일","월","화","수","목","금","토"]
-    .map(day=>`<div class="day-name">${day}</div>`)
-    .join("");
+  let html=["일","월","화","수","목","금","토"].map(day=>`<div class="day-name">${day}</div>`).join("");
 
-  for(let i=0;i<first.getDay();i++) {
-    html+='<div class="day-cell"></div>';
-  }
+  for(let i=0;i<first.getDay();i++) html+='<div class="day-cell"></div>';
 
   for(let day=1;day<=last.getDate();day++) {
-
-    const date=
-      `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
-
+    const date=`${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
     const today=date===todayKST();
     const hasMeal=!!knownMeals[date];
 
     html+=`
-      <button class="day-cell
-        ${today?"today":""}
-        ${hasMeal?"has-meal":""}"
-        onclick="loadMeal('${date}');showTab('meal')">
+      <button class="day-cell ${today?"today":""} ${hasMeal?"has-meal":""}" onclick="loadMeal('${date}');showTab('meal')">
         ${day}
       </button>
     `;
@@ -1453,134 +1390,83 @@ async function renderCalendar() {
   $("calendarGrid").innerHTML=html;
 }
 
-// ─────────────────────────────────────
-// 11. 월간 랭킹
-// ─────────────────────────────────────
-
 $("rankMonth").value=todayKST().slice(0,7);
 
 async function loadMonthlyRanking() {
-
   const month=$("rankMonth").value;
-
   if(!month) return;
 
-  $("monthlyRanking").innerHTML=
-    '<div class="empty">월간 기록을 모으는 중이에요…</div>';
+  $("monthlyRanking").innerHTML='<div class="empty">월간 기록을 모으는 중이에요…</div>';
 
   const [year,monthNumber]=month.split("-").map(Number);
-
   const days=new Date(year,monthNumber,0).getDate();
-
   const totals={};
 
   for(let day=1;day<=days;day++) {
-
-    const date=
-      `${year}${String(monthNumber).padStart(2,"0")}${String(day).padStart(2,"0")}`;
+    const date=`${year}${String(monthNumber).padStart(2,"0")}${String(day).padStart(2,"0")}`;
 
     try {
-
       const counts=await readCounts(date);
-
       for(const [name,count] of Object.entries(counts)) {
         totals[name]=(totals[name]||0)+(Number(count)||0);
       }
-
     } catch(error) {}
-
   }
 
-  const sorted=Object.entries(totals)
-    .sort((a,b)=>b[1]-a[1])
-    .slice(0,10);
+  const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,10);
 
-  $("monthlyRanking").innerHTML=
-    sorted.length
-    ?sorted.map(([name,count],index)=>
-      rankHTML(name,count,index,sorted[0][1])
-    ).join("")
+  $("monthlyRanking").innerHTML=sorted.length
+    ?sorted.map(([name,count],index)=>rankHTML(name,count,index,sorted[0][1])).join("")
     :'<div class="empty">아직 이달의 하트 기록이 없어요.</div>';
 }
 
 $("rankMonth").addEventListener("change",loadMonthlyRanking);
 
-// ─────────────────────────────────────
-// 12. 급식 도감
-// ─────────────────────────────────────
-
 function allBookMenus() {
-
   const counts={};
 
   Object.values(knownMeals).forEach(list=>{
-    (list||[]).forEach(menu=>{
-      counts[menu]=(counts[menu]||0)+1;
-    });
+    (list||[]).forEach(menu=>counts[menu]=(counts[menu]||0)+1);
   });
 
-  return Object.entries(counts)
-    .sort((a,b)=>b[1]-a[1]);
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]);
 }
 
 function renderBook() {
-
   const list=allBookMenus();
-
   $("bookCount").textContent=list.length+"개 수집";
 
-  $("bookItems").innerHTML=
-    list.length
-    ?list.map(([name,count])=>`
-      <span class="menu-chip">
-        ✿ ${escapeHTML(name)}
-        <small>×${count}</small>
-      </span>
-    `).join("")
+  $("bookItems").innerHTML=list.length
+    ?list.map(([name,count])=>`<span class="menu-chip">✿ ${escapeHTML(name)} <small>×${count}</small></span>`).join("")
     :'<div class="empty">아직 도감이 비어 있어요.</div>';
 }
 
-// ─────────────────────────────────────
-// 13. 급식 월드컵
-// ─────────────────────────────────────
-
 function startCup() {
-
   if(!currentMeal?.menus?.length) {
-    $("tournamentArea").innerHTML=
-      '<div class="empty">오늘 급식을 먼저 불러와 주세요.</div>';
+    $("tournamentArea").innerHTML='<div class="empty">오늘 급식을 먼저 불러와 주세요.</div>';
     return;
   }
 
-  cupRound=[...currentMeal.menus]
-    .sort(()=>Math.random()-.5);
-
+  cupRound=[...currentMeal.menus].sort(()=>Math.random()-.5);
   cupMatches=0;
 
   if(cupRound.length<2) {
-    $("tournamentArea").innerHTML=
-      '<div class="empty">대결하려면 메뉴가 두 가지 이상 필요해요.</div>';
+    $("tournamentArea").innerHTML='<div class="empty">대결하려면 메뉴가 두 가지 이상 필요해요.</div>';
     return;
   }
 
   renderCupMatch();
 }
 
-let currentCupPair=[];
-
 function renderCupMatch() {
-
   if(cupRound.length===1) {
-
     const winner=cupRound[0];
 
     $("tournamentArea").innerHTML=`
       <div class="empty">
         <div style="font-size:30px">🏆</div>
         <h2>오늘의 우승 메뉴</h2>
-        <h2 style="color:var(--accent)">
-          ${escapeHTML(winner)}
-        </h2>
+        <h2 style="color:var(--accent)">${escapeHTML(winner)}</h2>
         <p>나의 취향 월드컵 우승!</p>
         <button class="btn" onclick="startCup()">다시 하기 ↻</button>
       </div>
@@ -1589,55 +1475,30 @@ function renderCupMatch() {
     cupWins++;
     saveJSON("dd_cup_wins",cupWins);
     renderStats();
-
     return;
   }
 
   const a=cupRound.shift();
   const b=cupRound.shift();
-
   currentCupPair=[a,b];
 
   $("tournamentArea").innerHTML=`
-    <div style="text-align:center;margin-bottom:12px">
-      MATCH ${cupMatches+1}
-    </div>
-
+    <div style="text-align:center;margin-bottom:12px">MATCH ${cupMatches+1}</div>
     <div class="match">
-      <button onclick="chooseCup(0)">
-        ♡<br>
-        <strong>${escapeHTML(a)}</strong><br>
-        선택하기
-      </button>
-
+      <button onclick="chooseCup(0)">♡<br><strong>${escapeHTML(a)}</strong><br>선택하기</button>
       <span>VS</span>
-
-      <button onclick="chooseCup(1)">
-        ♡<br>
-        <strong>${escapeHTML(b)}</strong><br>
-        선택하기
-      </button>
+      <button onclick="chooseCup(1)">♡<br><strong>${escapeHTML(b)}</strong><br>선택하기</button>
     </div>
   `;
 }
 
 function chooseCup(index) {
-
-  const winner=currentCupPair[index];
-
-  cupRound.push(winner);
-
+  cupRound.push(currentCupPair[index]);
   cupMatches++;
-
   renderCupMatch();
 }
 
-// ─────────────────────────────────────
-// 14. 리뷰
-// ─────────────────────────────────────
-
 function addReview() {
-
   const text=$("reviewText").value.trim();
 
   if(!text) {
@@ -1653,77 +1514,45 @@ function addReview() {
   });
 
   saveJSON("dd_reviews",reviews);
-
   $("reviewText").value="";
-
   renderReviews();
   renderStats();
-
   toast("리뷰를 저장했어요 ♡");
 }
 
 function renderReviews() {
-
-  $("reviewList").innerHTML=
-    reviews.length
+  $("reviewList").innerHTML=reviews.length
     ?reviews.map(review=>`
       <div class="review">
         <strong>${escapeHTML(review.name)}</strong>
-
-        <span style="color:var(--accent2)">
-          ${"★".repeat(review.rating)}
-          ${"☆".repeat(5-review.rating)}
-        </span>
-
-        <br>
-
-        <small>${escapeHTML(review.date)}</small>
-
+        <span style="color:var(--accent2)">${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</span>
+        <br><small>${escapeHTML(review.date)}</small>
         <p>${escapeHTML(review.text)}</p>
       </div>
     `).join("")
     :'<div class="empty">첫 번째 리뷰를 남겨 보세요 ♡</div>';
 }
 
-// ─────────────────────────────────────
-// 15. 개인 통계
-// ─────────────────────────────────────
-
 function renderStats() {
-
   const list=allBookMenus();
 
   $("statBook").textContent=list.length;
   $("statHearts").textContent=personalHearts;
   $("statReviews").textContent=reviews.length;
   $("statCup").textContent=cupWins;
-
   $("favoriteCount").textContent=favorites.length;
 
-  $("favoriteList").innerHTML=
-    favorites.length
-    ?favorites.map(menu=>`
-      <span class="menu-chip">♡ ${escapeHTML(menu)}</span>
-    `).join("")
+  $("favoriteList").innerHTML=favorites.length
+    ?favorites.map(menu=>`<span class="menu-chip">♡ ${escapeHTML(menu)}</span>`).join("")
     :"아직 찜한 메뉴가 없어요.";
 
   $("collectionProgress").innerHTML=`
-    <p class="section-note">
-      현재 ${list.length}가지 메뉴를 만났어요.
-    </p>
-
-    <div class="bar" style="height:12px">
-      <i style="width:${Math.min(100,list.length)}%"></i>
-    </div>
+    <p class="section-note">현재 ${list.length}가지 메뉴를 만났어요.</p>
+    <div class="bar" style="height:12px"><i style="width:${Math.min(100,list.length)}%"></i></div>
   `;
 }
 
-// ─────────────────────────────────────
-// 16. 공유
-// ─────────────────────────────────────
-
 async function shareMeal() {
-
   const date=$("mealDate").value||todayKST();
 
   const text=currentMeal
@@ -1731,106 +1560,197 @@ async function shareMeal() {
     :`두근두근 급식실 ♡\n${date} 급식 정보를 확인해 보세요!`;
 
   try {
-
     if(navigator.share) {
-
-      await navigator.share({
-        title:"두근두근 급식실",
-        text
-      });
-
+      await navigator.share({title:"두근두근 급식실",text});
     } else {
-
       await navigator.clipboard.writeText(text);
       toast("급식 정보를 복사했어요!");
-
     }
-
   } catch(error) {
-
-    if(error.name!=="AbortError") {
-      toast("공유를 완료하지 못했어요.");
-    }
-
+    if(error.name!=="AbortError") toast("공유를 완료하지 못했어요.");
   }
 }
 
-// ─────────────────────────────────────
-// 17. 테마 변경
-// ─────────────────────────────────────
+// 테마 설정
 
-$("themeSelect").addEventListener("change",event=>{
-
-  document.body.className=event.target.value;
-
-  saveJSON("dd_theme",event.target.value);
-
-});
-
-const savedTheme=loadJSON("dd_theme","spring");
-
-document.body.className=savedTheme;
-$("themeSelect").value=savedTheme;
-
-// ─────────────────────────────────────
-// 18. 계절별 애니메이션
-// ─────────────────────────────────────
-
-const particleSets={
+const themeParticles={
   spring:["🌸","✿","୨୧"],
   summer:["🫧","✧","🌊"],
   autumn:["🍂","🍁","✧"],
   winter:["❄️","❅","✧"],
   christmas:["❄️","🎄","✦"],
-  halloween:["🦇","✦","🎃"]
+  halloween:["🦇","✦","🎃"],
+  coquette:["🎀","♡","✧"],
+  elegant:["✧","🕯️","❋"],
+  cat:["🐾","🐱","♡"],
+  puppy:["🐶","🦴","♡"],
+  monochrome:["✦","◦","✧"],
+  lavender:["💜","✧","☁️"]
 };
 
+function setTheme(theme) {
+  document.body.className=theme;
+  $("themeSelect").value=theme;
+  saveJSON("dd_theme",theme);
+}
+
+$("themeSelect").addEventListener("change",event=>{
+  setTheme(event.target.value);
+});
+
+const savedTheme=loadJSON("dd_theme","spring");
+setTheme(savedTheme);
+
+// 테마 애니메이션
+
 setInterval(()=>{
-
-  const set=
-    particleSets[document.body.className]||
-    particleSets.spring;
-
+  const theme=document.body.className;
+  const set=themeParticles[theme]||themeParticles.spring;
   const particle=document.createElement("span");
 
   particle.className="particle";
-
-  particle.textContent=
-    set[Math.floor(Math.random()*set.length)];
-
+  particle.textContent=set[Math.floor(Math.random()*set.length)];
   particle.style.left=Math.random()*100+"vw";
-
-  particle.style.fontSize=
-    (12+Math.random()*13)+"px";
-
-  particle.style.animationDuration=
-    (7+Math.random()*7)+"s";
+  particle.style.fontSize=(12+Math.random()*13)+"px";
+  particle.style.animationDuration=(7+Math.random()*7)+"s";
 
   document.body.appendChild(particle);
 
-  setTimeout(()=>{
-    particle.remove();
-  },14500);
-
+  setTimeout(()=>particle.remove(),14500);
 },1150);
 
-// ─────────────────────────────────────
-// 19. 처음 실행
-// ─────────────────────────────────────
+// 오늘의 한마디
+
+const quotes=[
+  {
+    ko:"잘했고, 잘하고 있고, 앞으로도 잘할 거야.",
+    en:"You did well, you're doing well, and you'll do well.",
+    es:"Lo hiciste bien, lo estás haciendo bien y lo harás bien.",
+    ja:"今までよく頑張ったね。今も頑張っているし、これからも大丈夫。",
+    meaning:"지금까지의 노력도, 지금의 노력도, 앞으로의 가능성도 소중해."
+  },
+  {
+    ko:"천천히 가도 괜찮아. 멈추지만 않으면 돼.",
+    en:"It's okay to go slowly. Just keep going.",
+    es:"Está bien ir despacio. Solo sigue adelante.",
+    ja:"ゆっくりでも大丈夫。前に進み続けよう。",
+    meaning:"속도보다 중요한 건 나만의 방향으로 나아가는 거야."
+  },
+  {
+    ko:"너의 작은 노력은 절대 작지 않아.",
+    en:"Your little efforts are never little.",
+    es:"Tus pequeños esfuerzos nunca son pequeños.",
+    ja:"小さな努力も、決して小さくないよ。",
+    meaning:"오늘 해낸 작은 일도 충분히 의미 있어."
+  },
+  {
+    ko:"너만의 속도로 피어나면 돼.",
+    en:"Bloom at your own pace.",
+    es:"Florece a tu propio ritmo.",
+    ja:"自分のペースで花を咲かせよう。",
+    meaning:"다른 사람과 비교하지 않고 나만의 속도로."
+  },
+  {
+    ko:"오늘의 너도 충분히 소중해.",
+    en:"You are enough, just as you are today.",
+    es:"Eres suficiente tal como eres hoy.",
+    ja:"今日のあなたも、そのままで十分素敵だよ。",
+    meaning:"무언가를 더 해내야만 소중한 건 아니야."
+  },
+  {
+    ko:"실수도 성장의 한 페이지야.",
+    en:"Every mistake is a page in your growth.",
+    es:"Cada error es una página de tu crecimiento.",
+    ja:"失敗も成長の一ページだよ。",
+    meaning:"완벽하지 않아도 괜찮아. 배우면서 나아가면 돼."
+  },
+  {
+    ko:"작은 행복을 놓치지 않는 하루가 되길.",
+    en:"May you notice the little joys today.",
+    es:"Que hoy encuentres pequeñas alegrías.",
+    ja:"今日、小さな幸せに気づけますように。",
+    meaning:"평범한 하루에도 반짝이는 순간은 있어."
+  },
+  {
+    ko:"네가 걸어온 길을 잊지 마.",
+    en:"Don't forget how far you've come.",
+    es:"No olvides lo lejos que has llegado.",
+    ja:"ここまで歩いてきた自分を忘れないで。",
+    meaning:"지금까지 해 온 것도 분명 대단한 일이야."
+  }
+];
+
+let quoteIndex=0;
+let quoteLanguage="ko";
+
+function displayQuote() {
+  const quote=quotes[quoteIndex];
+  $("dailyQuote").textContent=quote[quoteLanguage];
+  $("quoteTranslation").textContent=quote.meaning;
+}
+
+function changeQuoteLanguage(language) {
+  quoteLanguage=language;
+  displayQuote();
+}
+
+function newQuote() {
+  let next=Math.floor(Math.random()*quotes.length);
+
+  if(quotes.length>1&&next===quoteIndex) {
+    next=(next+1)%quotes.length;
+  }
+
+  quoteIndex=next;
+  displayQuote();
+}
+
+// 오늘의 기분
+
+function saveMood(mood) {
+  saveJSON("dd_mood_"+todayKST(),mood);
+  $("moodResult").textContent="오늘의 기분: "+mood+" ♡";
+  toast("오늘의 기분을 기록했어요!");
+}
+
+const savedMood=loadJSON("dd_mood_"+todayKST(),"");
+
+if(savedMood) {
+  $("moodResult").textContent="오늘의 기분: "+savedMood+" ♡";
+}
+
+// 랜덤 미션
+
+const missions=[
+  "오늘 고마웠던 일을 하나 떠올려 보기 🌷",
+  "친구에게 따뜻한 말 한마디 건네기 💌",
+  "새로운 급식 메뉴에 도전하기 🍽",
+  "오늘의 하늘을 잠깐 바라보기 ☁️",
+  "좋아하는 노래 한 곡 듣기 🎧",
+  "오늘 해낸 일을 하나 기록하기 📖",
+  "잠깐 쉬면서 물 마시기 🫧",
+  "내일 기대되는 일 하나 생각하기 ✨",
+  "주변 사람에게 고맙다고 말하기 ♡",
+  "오늘의 작은 행복 하나 발견하기 🌸"
+];
+
+function newMission() {
+  $("missionText").textContent=
+    missions[Math.floor(Math.random()*missions.length)];
+}
+
+// 처음 실행
 
 $("mealDate").value=todayKST();
-
-$("todayLabel").textContent=
-  "오늘의 점심 · "+todayKST().replaceAll("-",".");
-
+$("todayLabel").textContent="오늘의 점심 · "+todayKST().replaceAll("-",".");
 $("rankMonth").value=todayKST().slice(0,7);
 
-loadMeal(todayKST());
-
+displayQuote();
 renderBook();
 renderStats();
 renderReviews();
-
+loadMeal(todayKST());
 </script>
+
 </body>
 </html>
