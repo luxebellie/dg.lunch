@@ -3,1079 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f4ee">
 <title>두근두근 급식실</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Gowun+Dodum&family=Noto+Serif+KR:wght@500;600;700&display=swap');
-
-:root {
-  --bg:#f6f3ed;
-  --paper:#fffefa;
-  --ink:#292c27;
-  --muted:#85877e;
-  --accent:#64745d;
-  --accent2:#c58d83;
-  --soft:#edf0e9;
-  --line:#e7e2d8;
-  --shadow:0 14px 40px rgba(48,52,42,.08);
-}
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Gowun Dodum',sans-serif;
-  transition:background .5s,color .5s;
-  overflow-x:hidden;
-}
-
-body.spring {
-  --bg:#fbf2f0;
-  --accent:#b87983;
-  --accent2:#d6a6a0;
-  --soft:#f8e7e6;
-  --paper:#fffafa;
-}
-
-body.summer {
-  --bg:#edf6f5;
-  --accent:#438b91;
-  --accent2:#8dc5c4;
-  --soft:#dff1ef;
-  --paper:#fbffff;
-}
-
-body.autumn {
-  --bg:#f5efe6;
-  --accent:#a96e3e;
-  --accent2:#c58b55;
-  --soft:#f2e4d2;
-  --paper:#fffaf2;
-}
-
-body.winter {
-  --bg:#eef2f7;
-  --accent:#607b9b;
-  --accent2:#9aafc8;
-  --soft:#e1eaf4;
-  --paper:#fbfdff;
-}
-
-body.christmas {
-  --bg:#f2f3ed;
-  --accent:#496b52;
-  --accent2:#a94f4f;
-  --soft:#e5eee5;
-  --paper:#fffefa;
-}
-
-body.halloween {
-  --bg:#f0edf2;
-  --accent:#76518a;
-  --accent2:#d18a49;
-  --soft:#e9e0ef;
-  --paper:#fffaff;
-}
-
-body.coquette {
-  --bg:#f9edf0;
-  --paper:#fffafd;
-  --ink:#49343d;
-  --muted:#9a7d87;
-  --accent:#b66d86;
-  --accent2:#d69cac;
-  --soft:#f7e2e9;
-  --line:#ecd4dd;
-  --shadow:0 14px 40px rgba(139,87,109,.10);
-}
-
-body.elegant {
-  --bg:#eeece4;
-  --paper:#fffdf7;
-  --ink:#37352c;
-  --muted:#8b8576;
-  --accent:#887044;
-  --accent2:#b59b6b;
-  --soft:#eee8d9;
-  --line:#ded6c4;
-  --shadow:0 14px 40px rgba(66,58,40,.10);
-}
-
-body.cat {
-  --bg:#f4f0eb;
-  --paper:#fffdf9;
-  --ink:#453b34;
-  --muted:#978a7d;
-  --accent:#92745e;
-  --accent2:#c59c7d;
-  --soft:#eee5dc;
-  --line:#e4d8cb;
-}
-
-body.puppy {
-  --bg:#f6eee5;
-  --paper:#fffaf3;
-  --ink:#49382d;
-  --muted:#9b8170;
-  --accent:#9b6747;
-  --accent2:#d19b70;
-  --soft:#f2e2d2;
-  --line:#e8d6c5;
-}
-
-body.monochrome {
-  --bg:#eeeeee;
-  --paper:#ffffff;
-  --ink:#171717;
-  --muted:#777777;
-  --accent:#292929;
-  --accent2:#a94d4d;
-  --soft:#e9e9e9;
-  --line:#d7d7d7;
-  --shadow:0 14px 40px rgba(0,0,0,.08);
-}
-
-body.lavender {
-  --bg:#f2eff8;
-  --paper:#fdfaff;
-  --ink:#42384f;
-  --muted:#93869e;
-  --accent:#8770a5;
-  --accent2:#b7a2d0;
-  --soft:#ebe4f5;
-  --line:#ded4ec;
-}
-
-button,input,select,textarea {font:inherit}
-button {cursor:pointer}
-
-.topbar {
-  max-width:1180px;
-  margin:auto;
-  padding:22px 24px 8px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.brand-mark {
-  width:42px;
-  height:42px;
-  border-radius:15px;
-  background:var(--accent);
-  color:white;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  animation:float 4s ease-in-out infinite;
-}
-
-.brand-name {
-  font-family:'Noto Serif KR',serif;
-  font-weight:700;
-  font-size:18px;
-}
-
-.brand-sub {
-  font-size:10px;
-  letter-spacing:2px;
-  color:var(--muted);
-}
-
-.theme-select {
-  border:1px solid var(--line);
-  background:var(--paper);
-  border-radius:999px;
-  padding:9px 13px;
-  color:var(--ink);
-  max-width:180px;
-}
-
-.hero {
-  max-width:1180px;
-  margin:16px auto 22px;
-  padding:0 24px;
-}
-
-.hero-card {
-  position:relative;
-  overflow:hidden;
-  border-radius:30px;
-  background:var(--paper);
-  padding:36px 40px;
-  box-shadow:var(--shadow);
-  min-height:220px;
-}
-
-.hero-card:after {
-  content:"୨୧";
-  position:absolute;
-  right:7%;
-  top:7px;
-  font-size:115px;
-  color:var(--accent);
-  opacity:.09;
-  animation:slowspin 18s linear infinite;
-}
-
-.eyebrow {
-  font-size:11px;
-  letter-spacing:3px;
-  color:var(--accent);
-  font-weight:bold;
-}
-
-.hero h1 {
-  font:600 clamp(29px,5vw,48px)/1.3 'Noto Serif KR',serif;
-  margin:13px 0 8px;
-  letter-spacing:-2px;
-}
-
-.hero p {
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.hero-date {
-  margin-top:24px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.date-pill {
-  background:var(--soft);
-  color:var(--accent);
-  padding:9px 14px;
-  border-radius:999px;
-  font-size:12px;
-}
-
-.btn {
-  border:0;
-  border-radius:999px;
-  background:var(--accent);
-  color:white;
-  padding:10px 16px;
-  font-size:12px;
-  transition:.25s;
-}
-
-.btn:hover {
-  transform:translateY(-3px);
-}
-
-.btn.ghost {
-  background:var(--soft);
-  color:var(--accent);
-}
-
-.btn.small {
-  padding:7px 12px;
-}
-
-.daily-message {
-  max-width:1132px;
-  margin:25px auto;
-  padding:35px 25px;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:25px;
-  box-shadow:var(--shadow);
-  animation:rise .7s ease;
-}
-
-.message-decoration {
-  position:absolute;
-  right:25px;
-  top:10px;
-  font-size:65px;
-  color:var(--accent);
-  opacity:.12;
-}
-
-.message-label {
-  font-size:10px;
-  letter-spacing:3px;
-  color:var(--accent);
-}
-
-.daily-message h2 {
-  font-family:'Noto Serif KR',serif;
-  margin:13px 0 20px;
-}
-
-#dailyQuote {
-  font-family:'Noto Serif KR',serif;
-  font-size:clamp(19px,3vw,27px);
-  line-height:1.7;
-  color:var(--accent);
-}
-
-#quoteTranslation {
-  color:var(--muted);
-  font-size:13px;
-  margin:12px auto;
-  line-height:1.8;
-}
-
-.quote-language {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:20px;
-}
-
-.quote-language button {
-  border:1px solid var(--line);
-  background:var(--soft);
-  color:var(--accent);
-  border-radius:30px;
-  padding:8px 12px;
-  font-size:11px;
-}
-
-.quote-language button:hover {
-  background:var(--accent);
-  color:white;
-}
-
-.quote-refresh {
-  margin-top:17px;
-  border:0;
-  background:transparent;
-  color:var(--accent);
-  font-size:12px;
-}
-
-.daily-extra {
-  max-width:1132px;
-  margin:20px auto;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
-
-.extra-card {
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:22px;
-  box-shadow:var(--shadow);
-}
-
-.extra-card h3 {
-  font-family:'Noto Serif KR',serif;
-}
-
-.extra-card p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.mood-buttons {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-}
-
-.mood-buttons button {
-  border:0;
-  background:var(--soft);
-  border-radius:13px;
-  padding:10px;
-  font-size:21px;
-  transition:.2s;
-}
-
-.mood-buttons button:hover {
-  transform:translateY(-4px) scale(1.1);
-}
-
-main {
-  max-width:1180px;
-  margin:auto;
-  padding:0 24px 70px;
-}
-
-.tabs {
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding:5px 2px 17px;
-}
-
-.tab {
-  white-space:nowrap;
-  border:1px solid var(--line);
-  background:var(--paper);
-  color:var(--muted);
-  border-radius:999px;
-  padding:10px 16px;
-  font-size:12px;
-  transition:.25s;
-}
-
-.tab.active,.tab:hover {
-  background:var(--accent);
-  border-color:var(--accent);
-  color:white;
-}
-
-.panel {
-  display:none;
-  animation:rise .4s ease;
-}
-
-.panel.active {display:block}
-
-.grid {
-  display:grid;
-  grid-template-columns:1.25fr .75fr;
-  gap:18px;
-}
-
-.two-col {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-
-.card {
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:23px;
-  box-shadow:var(--shadow);
-  margin-bottom:18px;
-  min-width:0;
-}
-
-.card-head {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:16px;
-}
-
-.card h2 {
-  font:600 20px 'Noto Serif KR',serif;
-  margin:0;
-}
-
-.kicker {
-  font-size:10px;
-  letter-spacing:2px;
-  color:var(--muted);
-}
-
-input[type=date],
-input[type=month],
-input[type=text],
-select,
-textarea {
-  border:1px solid var(--line);
-  background:var(--paper);
-  color:var(--ink);
-  padding:10px 12px;
-  border-radius:12px;
-  outline:none;
-  max-width:100%;
-}
-
-textarea {
-  width:100%;
-  min-height:85px;
-  resize:vertical;
-}
-
-.menu-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-}
-
-.menu-item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:12px;
-  background:var(--soft);
-  border-radius:14px;
-  animation:pop .4s both;
-}
-
-.menu-item span {
-  font-size:13px;
-  line-height:1.5;
-}
-
-.heart {
-  border:0;
-  background:var(--paper);
-  color:var(--accent2);
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  font-size:17px;
-  flex-shrink:0;
-  transition:.2s;
-}
-
-.heart:hover {transform:scale(1.18)}
-
-.heart.done {
-  background:var(--accent2);
-  color:white;
-}
-
-.empty {
-  padding:28px;
-  text-align:center;
-  color:var(--muted);
-  background:var(--soft);
-  border-radius:16px;
-  line-height:1.8;
-}
-
-.calorie {
-  font:24px 'DM Serif Display',serif;
-  color:var(--accent);
-}
-
-.stat-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-
-.stat {
-  padding:16px;
-  border-radius:16px;
-  background:var(--soft);
-}
-
-.stat b {
-  display:block;
-  font:25px 'DM Serif Display',serif;
-  color:var(--accent);
-  margin-top:5px;
-}
-
-.stat span {
-  font-size:11px;
-  color:var(--muted);
-}
-
-.section-note {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.7;
-}
-
-.rank-row {
-  display:grid;
-  grid-template-columns:25px 1fr auto;
-  gap:10px;
-  align-items:center;
-  margin:13px 0;
-  font-size:12px;
-}
-
-.rank-no {
-  font:17px 'DM Serif Display',serif;
-  color:var(--accent);
-}
-
-.bar {
-  height:8px;
-  background:var(--soft);
-  border-radius:99px;
-  overflow:hidden;
-  margin-top:6px;
-}
-
-.bar i {
-  display:block;
-  height:100%;
-  background:linear-gradient(90deg,var(--accent),var(--accent2));
-  border-radius:99px;
-}
-
-.menu-chip {
-  display:inline-flex;
-  gap:6px;
-  padding:8px 11px;
-  border-radius:999px;
-  background:var(--soft);
-  color:var(--accent);
-  font-size:12px;
-  margin:4px;
-}
-
-.calendar-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:15px;
-  gap:8px;
-}
-
-.calendar-grid {
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:5px;
-}
-
-.day-name,.day-cell {
-  text-align:center;
-  padding:10px 2px;
-  font-size:12px;
-}
-
-.day-name {
-  color:var(--muted);
-  font-size:10px;
-}
-
-.day-cell {
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:var(--paper);
-  min-height:48px;
-  color:var(--ink);
-}
-
-.day-cell.today {
-  background:var(--soft);
-  border-color:var(--accent);
-  color:var(--accent);
-  font-weight:bold;
-}
-
-.day-cell.has-meal:after {
-  content:"•";
-  display:block;
-  color:var(--accent2);
-  font-size:16px;
-  line-height:10px;
-}
-
-.review {
-  padding:14px;
-  background:var(--soft);
-  border-radius:14px;
-  margin:9px 0;
-}
-
-.review small {color:var(--muted)}
-
-.review p {
-  margin:7px 0 0;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.nutrition-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
-}
-
-.nutrient {
-  padding:13px;
-  background:var(--soft);
-  border-radius:13px;
-  font-size:12px;
-}
-
-.nutrient b {
-  display:block;
-  color:var(--accent);
-  font-size:15px;
-  margin-top:5px;
-}
-
-.match {
-  display:grid;
-  grid-template-columns:1fr auto 1fr;
-  align-items:center;
-  gap:8px;
-}
-
-.match button {
-  min-height:75px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:var(--soft);
-  color:var(--ink);
-  padding:10px;
-  font-size:13px;
-}
-
-.match button:hover {
-  background:var(--accent);
-  color:white;
-}
-
-.footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  padding:22px;
-}
-
-.toast {
-  position:fixed;
-  left:50%;
-  bottom:25px;
-  transform:translate(-50%,20px);
-  background:#292c27;
-  color:white;
-  padding:12px 18px;
-  border-radius:999px;
-  font-size:12px;
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-  z-index:20;
-}
-
-.toast.show {
-  opacity:1;
-  transform:translate(-50%,0);
-}
-
-.particle {
-  position:fixed;
-  top:-30px;
-  z-index:5;
-  pointer-events:none;
-  animation:fall linear forwards;
-  opacity:.75;
-}
-
-@keyframes rise {
-  from {opacity:0;transform:translateY(14px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-@keyframes pop {
-  from {opacity:0;transform:scale(.94)}
-  to {opacity:1;transform:scale(1)}
-}
-
-@keyframes float {
-  50% {transform:translateY(-5px) rotate(4deg)}
-}
-
-@keyframes slowspin {
-  to {transform:rotate(372deg)}
-}
-
-@keyframes fall {
-  to {
-    transform:translateY(110vh) rotate(360deg);
-    opacity:0;
-  }
-}
-
-@media(max-width:760px) {
-  .grid,.two-col,.daily-extra {grid-template-columns:1fr}
-  .hero-card {padding:27px 22px}
-  main {padding:0 16px 50px}
-  .hero {padding:0 16px}
-  .topbar {padding:16px}
-  .daily-message,.daily-extra {margin-left:16px;margin-right:16px}
-}
-
-@media(max-width:420px) {
-  .menu-list {grid-template-columns:1fr}
-  .hero h1 {font-size:30px}
-  .theme-select {max-width:145px;font-size:11px}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
-}
+:root{
+  --bg:#f6f3ed;--paper:#fffefa;--ink:#292c27;--muted:#85877e;
+  --accent:#64745d;--accent2:#c58d83;--line:#e7e2d8;--soft:#edf0e9;
+  --shadow:0 14px 40px rgba(48,52,42,.08);--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum',sans-serif;transition:background .5s,color .5s;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;z-index:-1;background-image:radial-gradient(#b9b4a8 .65px,transparent .65px);background-size:13px 13px}
+body.spring{--bg:#fbf2f0;--accent:#b87983;--accent2:#d6a6a0;--soft:#f8e7e6}
+body.summer{--bg:#edf6f5;--accent:#438b91;--accent2:#8dc5c4;--soft:#dff1ef}
+body.autumn{--bg:#f5efe6;--accent:#a96e3e;--accent2:#c58b55;--soft:#f2e4d2}
+body.winter{--bg:#eef2f7;--accent:#607b9b;--accent2:#9aafc8;--soft:#e1eaf4}
+body.christmas{--bg:#f2f3ed;--accent:#496b52;--accent2:#a94f4f;--soft:#e5eee5}
+body.halloween{--bg:#f0edf2;--accent:#76518a;--accent2:#d18a49;--soft:#e9e0ef}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{max-width:1180px;margin:auto;padding:22px 24px 8px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:15px;background:var(--accent);color:white;display:grid;place-items:center;font-size:21px;box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 25%,transparent);animation:float 4s ease-in-out infinite}
+.brand-name{font-family:'Noto Serif KR',serif;font-weight:700;font-size:18px;letter-spacing:-.8px}
+.brand-sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.theme-select{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 13px;color:var(--ink);outline:none}
+
+.school-picker{max-width:1180px;margin:0 auto 18px;padding:0 24px}
+.school-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px 20px;box-shadow:var(--shadow)}
+.school-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.school-label{font:600 15px 'Noto Serif KR',serif}
+.school-search-wrap{position:relative;display:flex;gap:8px;margin-top:12px}
+.school-search-wrap input{flex:1;min-width:0}
+.school-results{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:260px;overflow:auto;display:none}
+.school-results.show{display:block}
+.school-result{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;padding:12px 14px;font-size:13px}
+.school-result:last-child{border-bottom:0}
+.school-result:hover{background:var(--soft)}
+.school-current{font-size:12px;color:var(--muted);margin-top:9px}
+.school-current strong{color:var(--accent)}
+.hero{max-width:1180px;margin:16px auto 22px;padding:0 24px}
+.hero-card{position:relative;overflow:hidden;border-radius:30px;background:var(--paper);padding:36px 40px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);min-height:220px}
+.hero-card:after{content:"୨୧";position:absolute;right:7%;top:7px;font-family:serif;font-size:115px;color:var(--accent);opacity:.09;transform:rotate(12deg);animation:slowspin 18s linear infinite}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:bold}
+.hero h1{font:600 clamp(29px,5vw,48px)/1.3 'Noto Serif KR',serif;margin:13px 0 8px;letter-spacing:-2px}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.hero-date{margin-top:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.date-pill{background:var(--soft);color:var(--accent);padding:9px 14px;border-radius:999px;font-size:12px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;background:var(--accent);color:white;padding:10px 16px;font-size:12px;transition:.25s;box-shadow:0 5px 13px color-mix(in srgb,var(--accent) 18%,transparent)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn.ghost{background:var(--soft);color:var(--accent);box-shadow:none}
+.btn.small{padding:7px 12px}
+main{max-width:1180px;margin:auto;padding:0 24px 70px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 2px 17px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:10px 16px;font-size:12px;transition:.25s}
+.tab.active,.tab:hover{background:var(--accent);border-color:var(--accent);color:white;transform:translateY(-2px)}
+.panel{display:none;animation:rise .45s ease both}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.card{background:var(--paper);border:1px solid rgba(255,255,255,.8);border-radius:var(--radius);padding:23px;box-shadow:var(--shadow);margin-bottom:18px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.card h2{font:600 20px 'Noto Serif KR',serif;margin:0;letter-spacing:-.7px}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.meal-date-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=date],input[type=text],select,textarea{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 12px;border-radius:12px;outline:none;max-width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.menu-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;background:var(--soft);border-radius:14px;animation:pop .45s both}
+.menu-item span{font-size:13px;line-height:1.5}
+.heart{border:0;background:var(--paper);color:var(--accent2);width:34px;height:34px;border-radius:50%;font-size:17px;flex:0 0 auto;transition:.2s}
+.heart:hover{transform:scale(1.18) rotate(-10deg)}
+.heart.done{background:var(--accent2);color:white}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--soft);border-radius:16px;line-height:1.8}
+.calorie{font:24px 'DM Serif Display',serif;color:var(--accent)}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:16px;border-radius:16px;background:var(--soft)}
+.stat b{display:block;font:25px 'DM Serif Display',serif;color:var(--accent);margin-top:5px}
+.stat span{font-size:11px;color:var(--muted)}
+.rank-row{display:grid;grid-template-columns:25px 1fr auto;gap:10px;align-items:center;margin:13px 0;font-size:12px}
+.rank-no{font:17px 'DM Serif Display',serif;color:var(--accent)}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;animation:grow 1s ease both}
+.section-note{font-size:12px;color:var(--muted);line-height:1.7}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.menu-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:12px;margin:4px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day-name,.day-cell{text-align:center;padding:10px 2px;font-size:12px}
+.day-name{color:var(--muted);font-size:10px}
+.day-cell{border:1px solid var(--line);border-radius:11px;background:var(--paper);min-height:48px;transition:.2s}
+.day-cell:hover{border-color:var(--accent);transform:translateY(-2px)}
+.day-cell.today{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:bold}
+.day-cell.has-meal:after{content:"•";display:block;color:var(--accent2);font-size:16px;line-height:10px}
+.day-cell.muted{opacity:.3}
+.review{padding:14px;background:var(--soft);border-radius:14px;margin:9px 0}
+.review small{color:var(--muted)}
+.review p{margin:7px 0 0;font-size:13px;line-height:1.6}
+textarea{width:100%;min-height:85px;resize:vertical}
+.nutrition-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.nutrient{padding:13px;background:var(--soft);border-radius:13px;font-size:12px}
+.nutrient b{display:block;color:var(--accent);font-size:15px;margin-top:5px}
+.tournament{display:grid;gap:10px}
+.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.match button{min-height:62px;border:1px solid var(--line);border-radius:15px;background:var(--soft);color:var(--ink);padding:10px;font-size:13px;transition:.2s}
+.match button:hover{background:var(--accent);color:white;transform:scale(1.02)}
+.match em{font-size:10px;color:var(--muted);font-style:normal}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#292c27;color:white;padding:12px 18px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.particle{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:fall linear forwards;opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes float{50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes slowspin{to{transform:rotate(372deg)}}
+@keyframes grow{from{width:0}to{width:var(--w)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:760px){
+ .topbar{padding:16px}.school-picker{padding:0 16px}.hero{padding:0 16px}.hero-card{padding:27px 22px;min-height:205px}main{padding:0 16px 50px}
+ .grid,.two-col{grid-template-columns:1fr}.menu-list{grid-template-columns:1fr 1fr}.card{padding:18px}
+}
+@media(max-width:420px){.menu-list{grid-template-columns:1fr}.hero h1{font-size:30px}.brand-name{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body class="spring">
-
 <header class="topbar">
-  <div class="brand">
-    <div class="brand-mark">୨୧</div>
-    <div>
-      <div class="brand-name">두근두근 급식실</div>
-      <div class="brand-sub">DAILY MEAL JOURNAL</div>
-    </div>
-  </div>
-
-  <select class="theme-select" id="themeSelect">
-    <option value="spring">🌸 Spring</option>
-    <option value="summer">🫧 Summer</option>
-    <option value="autumn">🍂 Autumn</option>
-    <option value="winter">❄️ Winter</option>
-    <option value="christmas">🎄 Christmas</option>
-    <option value="halloween">🎃 Halloween</option>
-    <option value="coquette">🎀 Coquette</option>
-    <option value="elegant">🕯️ Elegant</option>
-    <option value="cat">🐱 Cat</option>
-    <option value="puppy">🐶 Puppy</option>
-    <option value="monochrome">🖤 Monochrome</option>
-    <option value="lavender">💜 Lavender</option>
+  <div class="brand"><div class="brand-mark">୨୧</div><div><div class="brand-name">두근두근 급식실</div><div class="brand-sub">DAILY MEAL JOURNAL</div></div></div>
+  <select class="theme-select" id="themeSelect" aria-label="테마 선택">
+    <option value="spring">🌸 봄</option><option value="summer">🫧 여름</option><option value="autumn">🍂 가을</option><option value="winter">❄️ 겨울</option><option value="christmas">🎄 크리스마스</option><option value="halloween">🎃 할로윈</option>
   </select>
 </header>
-
+<section class="school-picker">
+ <div class="school-card">
+  <div class="school-top"><div><div class="kicker">FIND YOUR SCHOOL</div><div class="school-label">🏫 우리 학교를 선택해 주세요</div></div><span class="date-pill">서울특별시 학교 검색</span></div>
+  <div class="school-search-wrap"><input type="text" id="schoolSearch" placeholder="학교 이름을 입력해 검색해 주세요 (예: 당곡고)" autocomplete="off" aria-label="서울시 학교 검색"><button class="btn small" id="schoolSearchBtn" type="button">검색</button><div class="school-results" id="schoolResults"></div></div>
+  <div class="school-current" id="schoolCurrent">선택한 학교: <strong>당곡고등학교</strong></div>
+ </div>
+</section>
 <section class="hero">
-  <div class="hero-card">
-    <div class="eyebrow">A LITTLE JOY IN EVERY MEAL</div>
-    <h1>오늘의 급식,<br>작은 설렘 한 접시.</h1>
-    <p>오늘은 어떤 맛있는 메뉴가 기다리고 있을까요?</p>
-    <div class="hero-date">
-      <span class="date-pill" id="todayLabel">오늘의 점심</span>
-      <button class="btn" onclick="showTab('meal')">오늘 급식 보기</button>
-      <button class="btn ghost" onclick="shareMeal()">급식 공유 ↗</button>
-    </div>
-  </div>
+ <div class="hero-card">
+  <div class="eyebrow">A LITTLE JOY IN EVERY MEAL</div>
+  <h1>오늘의 급식,<br>작은 설렘 한 접시.</h1>
+  <p>오늘은 어떤 맛있는 메뉴가 기다리고 있을까요?</p>
+  <div class="hero-date"><span class="date-pill" id="todayLabel">오늘의 점심</span><div class="hero-actions"><button class="btn" onclick="showTab('meal')">오늘 급식 보기</button><button class="btn ghost" onclick="shareMeal()">급식 공유 ↗</button></div></div>
+ </div>
 </section>
-
-<section class="daily-message">
-  <div class="message-decoration">୨୧</div>
-  <div class="message-label">A LITTLE MESSAGE FOR YOU</div>
-  <h2>오늘의 한마디 💌</h2>
-  <div id="dailyQuote"></div>
-  <div id="quoteTranslation"></div>
-
-  <div class="quote-language">
-    <button onclick="changeQuoteLanguage('ko')">🇰🇷 한국어</button>
-    <button onclick="changeQuoteLanguage('en')">🇬🇧 English</button>
-    <button onclick="changeQuoteLanguage('es')">🇪🇸 Español</button>
-    <button onclick="changeQuoteLanguage('ja')">🇯🇵 日本語</button>
-  </div>
-
-  <button class="quote-refresh" onclick="newQuote()">
-    새로운 한마디 ↻
-  </button>
-</section>
-
-<section class="daily-extra">
-  <div class="extra-card">
-    <h3>🌷 오늘의 기분</h3>
-    <p>오늘 하루는 어떤가요?</p>
-    <div class="mood-buttons">
-      <button onclick="saveMood('🥰')">🥰</button>
-      <button onclick="saveMood('😊')">😊</button>
-      <button onclick="saveMood('😌')">😌</button>
-      <button onclick="saveMood('🥱')">🥱</button>
-      <button onclick="saveMood('🌧️')">🌧️</button>
-    </div>
-    <p id="moodResult"></p>
-  </div>
-
-  <div class="extra-card">
-    <h3>🎲 오늘의 랜덤 미션</h3>
-    <p id="missionText">오늘의 작은 미션을 뽑아 보세요!</p>
-    <button class="btn" onclick="newMission()">미션 뽑기 ✨</button>
-  </div>
-</section>
-
 <main>
-
-<nav class="tabs">
-  <button class="tab active" data-tab="meal">🍽 오늘 급식</button>
-  <button class="tab" data-tab="calendar">🗓 캘린더</button>
-  <button class="tab" data-tab="monthly">🏆 월간 랭킹</button>
-  <button class="tab" data-tab="book">📚 급식 도감</button>
-  <button class="tab" data-tab="cup">⚔️ 급식 월드컵</button>
-  <button class="tab" data-tab="stats">✦ 통계</button>
-  <button class="tab" data-tab="review">♡ 리뷰</button>
-  <button class="tab" data-tab="nutrition">✿ 영양 정보</button>
+<nav class="tabs" aria-label="메뉴">
+ <button class="tab active" data-tab="meal">🍽 오늘 급식</button>
+ <button class="tab" data-tab="calendar">🗓 캘린더</button>
+ <button class="tab" data-tab="monthly">🏆 월간 랭킹</button>
+ <button class="tab" data-tab="book">📚 급식 도감</button>
+ <button class="tab" data-tab="cup">⚔️ 급식 월드컵</button>
+ <button class="tab" data-tab="stats">✦ 통계</button>
+ <button class="tab" data-tab="review">♡ 리뷰</button>
+ <button class="tab" data-tab="nutrition">✿ 영양 정보</button>
 </nav>
-
 <section class="panel active" id="panel-meal">
-  <div class="grid">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <div class="kicker">TODAY'S MENU</div>
-          <h2>오늘의 점심 메뉴</h2>
-        </div>
-        <span class="date-pill">♡ 맛있는 하루</span>
-      </div>
-
-      <button class="btn ghost small" onclick="shiftDate(-1)">←</button>
-      <input type="date" id="mealDate">
-      <button class="btn ghost small" onclick="shiftDate(1)">→</button>
-      <button class="btn small" onclick="setToday()">오늘</button>
-
-      <div style="height:17px"></div>
-      <div id="mealContent">
-        <div class="empty">급식 정보를 불러오는 중이에요…</div>
-      </div>
-      <p class="section-note">메뉴에 하트를 눌러 오늘의 인기 메뉴를 만들어 보세요.</p>
-    </div>
-
-    <div>
-      <div class="card">
-        <div class="card-head"><h2>오늘의 한눈에 보기</h2>✧</div>
-        <div class="stat-grid">
-          <div class="stat"><span>오늘의 메뉴</span><b id="menuCount">—</b></div>
-          <div class="stat"><span>총 열량</span><b id="calorieValue">—</b></div>
-          <div class="stat"><span>받은 하트</span><b id="todayHearts">0</b></div>
-          <div class="stat"><span>내가 찜한 메뉴</span><b id="favoriteCount">0</b></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>오늘의 메뉴 추천 ✿</h2>
-        <div id="randomPick" class="empty">메뉴를 불러오면 추천해 드릴게요.</div>
-        <button class="btn ghost" style="width:100%;margin-top:12px" onclick="randomMenu()">다른 메뉴 추천받기 ↻</button>
-      </div>
-    </div>
-  </div>
-
+ <div class="grid">
   <div class="card">
-    <h2>오늘의 인기 메뉴</h2>
-    <div id="todayRanking" class="section-note">하트 기록을 불러오는 중이에요.</div>
+   <div class="card-head"><div><div class="kicker">TODAY'S MENU</div><h2>오늘의 점심 메뉴</h2></div><span class="date-pill">♡ 맛있는 하루</span></div>
+   <div class="meal-date-row"><button class="btn ghost small" onclick="shiftDate(-1)">←</button><input type="date" id="mealDate"><button class="btn ghost small" onclick="shiftDate(1)">→</button><button class="btn small" onclick="setToday()">오늘</button></div>
+   <div style="height:17px"></div><div id="mealContent"><div class="empty">급식 정보를 불러오는 중이에요…</div></div>
+   <div style="height:14px"></div><div class="section-note" id="mealHint">메뉴에 하트를 눌러 오늘의 인기 메뉴를 만들어 보세요.</div>
   </div>
+  <div>
+   <div class="card"><div class="card-head"><div><div class="kicker">MEAL SNAPSHOT</div><h2>오늘의 한눈에 보기</h2></div>✧</div><div class="stat-grid">
+
+    <div class="stat"><span>오늘의 메뉴</span><b id="menuCount">—</b></div><div class="stat"><span>총 열량</span><b id="calorieValue">—</b></div>
+    <div class="stat"><span>받은 하트</span><b id="todayHearts">0</b></div><div class="stat"><span>내가 찜한 메뉴</span><b id="favoriteCount">0</b></div>
+   </div></div>
+   <div class="card"><div class="card-head"><div><div class="kicker">RANDOM PICK</div><h2>오늘의 메뉴 추천</h2></div>✿</div><div id="randomPick" class="empty">메뉴를 불러오면 추천해 드릴게요.</div><button class="btn ghost" style="width:100%;margin-top:12px" onclick="randomMenu()">다른 메뉴 추천받기 ↻</button></div>
+  </div>
+ </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">TODAY'S HEARTS</div><h2>오늘의 인기 메뉴</h2></div><span class="kicker">LIVE FROM SHEET</span></div><div id="todayRanking" class="section-note">하트 기록을 불러오는 중이에요.</div></div>
 </section>
 
 <section class="panel" id="panel-calendar">
-  <div class="card">
-    <h2>급식 캘린더 🗓</h2>
-    <div class="calendar-head">
-      <button class="btn ghost small" onclick="changeMonth(-1)">← 이전 달</button>
-      <h2 id="calendarTitle"></h2>
-      <button class="btn ghost small" onclick="changeMonth(1)">다음 달 →</button>
-    </div>
-    <div class="calendar-grid" id="calendarGrid"></div>
-    <p class="section-note">날짜를 누르면 해당 날짜의 급식 메뉴를 확인할 수 있어요.</p>
-  </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">MONTHLY SCHEDULE</div><h2>급식 캘린더</h2></div><span class="date-pill">날짜를 눌러 급식 확인</span></div>
+  <div class="calendar-head"><button class="btn ghost small" onclick="changeMonth(-1)">← 이전 달</button><h2 id="calendarTitle"></h2><button class="btn ghost small" onclick="changeMonth(1)">다음 달 →</button></div>
+  <div class="calendar-grid" id="calendarGrid"></div><p class="section-note">• 표시가 있는 날짜는 급식이 있는 날로 확인된 날짜예요. 날짜를 누르면 해당 날짜 메뉴를 불러옵니다.</p>
+ </div>
 </section>
 
 <section class="panel" id="panel-monthly">
-  <div class="card">
-    <h2>이달의 인기 메뉴 🏆</h2>
-    <input type="month" id="rankMonth">
-    <p class="section-note">선택한 달의 날짜별 구글 시트 하트 기록을 합산합니다.</p>
-    <div id="monthlyRanking" class="empty">월간 기록을 불러오려면 달을 선택해 주세요.</div>
-  </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">MONTHLY FAVORITES</div><h2>이달의 인기 메뉴</h2></div><input type="month" id="rankMonth"></div>
+ <p class="section-note">선택한 달의 날짜별 구글 시트 하트 기록을 합산합니다. 기록이 없는 날은 순위에 반영되지 않아요.</p><div id="monthlyRanking" class="empty">월간 기록을 불러오려면 달을 선택해 주세요.</div></div>
 </section>
 
 <section class="panel" id="panel-book">
-  <div class="card">
-    <h2>나의 급식 도감 📚</h2>
-    <p class="section-note">급식에서 만난 메뉴가 자동으로 도감에 쌓여요.</p>
-    <span class="date-pill" id="bookCount">0개 수집</span>
-    <div id="bookItems" style="margin-top:15px"></div>
-  </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">YOUR FOOD COLLECTION</div><h2>나의 급식 도감</h2></div><span class="date-pill" id="bookCount">0개 수집</span></div>
+ <p class="section-note">급식에서 만난 메뉴가 자동으로 도감에 쌓여요. 자주 등장한 메뉴를 다시 찾아볼 수 있습니다.</p><div id="bookItems"></div></div>
 </section>
 
 <section class="panel" id="panel-cup">
-  <div class="card">
-    <h2>급식 월드컵 ⚔️</h2>
-    <p class="section-note">두 메뉴 중 더 마음에 드는 메뉴를 골라 우승 메뉴를 정해 보세요.</p>
-    <div id="tournamentArea" class="empty">오늘 급식을 먼저 불러와 주세요.</div>
-  </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">FOOD TOURNAMENT</div><h2>급식 월드컵</h2></div><span class="date-pill">내 취향의 우승 메뉴</span></div>
+ <p class="section-note">오늘 급식 메뉴 중 두 가지가 대결해요. 더 마음에 드는 메뉴를 선택해 우승 메뉴를 정해 보세요.</p>
+ <div id="tournamentArea" class="empty">먼저 오늘 급식을 불러와 주세요.</div></div>
 </section>
 
 <section class="panel" id="panel-stats">
-  <div class="two-col">
-    <div class="card">
-      <h2>나의 급식 통계 ✦</h2>
-      <div class="stat-grid">
-        <div class="stat"><span>도감 메뉴 수</span><b id="statBook">0</b></div>
-        <div class="stat"><span>하트 누른 횟수</span><b id="statHearts">0</b></div>
-        <div class="stat"><span>작성한 리뷰</span><b id="statReviews">0</b></div>
-        <div class="stat"><span>월드컵 우승 횟수</span><b id="statCup">0</b></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>내가 좋아하는 메뉴 ♡</h2>
-      <div id="favoriteList" class="section-note">아직 찜한 메뉴가 없어요.</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>도감 수집 현황</h2>
-    <div id="collectionProgress"></div>
-  </div>
+ <div class="two-col">
+  <div class="card"><div class="card-head"><div><div class="kicker">YOUR ACTIVITY</div><h2>나의 급식 통계</h2></div>✧</div><div class="stat-grid">
+   <div class="stat"><span>도감 메뉴 수</span><b id="statBook">0</b></div><div class="stat"><span>하트 누른 횟수</span><b id="statHearts">0</b></div><div class="stat"><span>작성한 리뷰</span><b id="statReviews">0</b></div><div class="stat"><span>월드컵 참여</span><b id="statCup">0</b></div>
+  </div></div>
+  <div class="card"><div class="card-head"><div><div class="kicker">YOUR FAVORITES</div><h2>내가 좋아하는 메뉴</h2></div>♡</div><div id="favoriteList" class="section-note">아직 찜한 메뉴가 없어요.</div></div>
+ </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">COLLECTION PROGRESS</div><h2>도감 수집 현황</h2></div></div><div id="collectionProgress"></div></div>
 </section>
 
 <section class="panel" id="panel-review">
-  <div class="card">
-    <h2>오늘의 급식 리뷰 ♡</h2>
-    <p class="section-note">오늘 먹은 급식에 대한 감상을 기록해 보세요.</p>
-    <input type="text" id="reviewName" maxlength="24" placeholder="닉네임 (선택)" style="width:100%;margin-bottom:9px">
-
-    <select id="reviewRating" style="width:100%;margin-bottom:9px">
-      <option value="5">★★★★★ 아주 맛있었어요</option>
-      <option value="4">★★★★☆ 맛있었어요</option>
-      <option value="3">★★★☆☆ 보통이에요</option>
-      <option value="2">★★☆☆☆ 아쉬웠어요</option>
-      <option value="1">★☆☆☆☆ 다음엔 더 맛있길!</option>
-    </select>
-
-    <textarea id="reviewText" maxlength="240" placeholder="오늘 급식은 어땠나요?"></textarea>
-    <button class="btn" style="margin-top:10px" onclick="addReview()">리뷰 등록하기</button>
-    <div id="reviewList" style="margin-top:16px"></div>
-  </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">MEAL REVIEW</div><h2>오늘의 급식 리뷰</h2></div><span class="date-pill">나의 기록</span></div>
+ <p class="section-note">오늘 먹은 급식에 대한 감상을 기록해 보세요. 리뷰는 현재 사용 중인 브라우저에 저장됩니다.</p>
+ <input type="text" id="reviewName" maxlength="24" placeholder="닉네임 (선택)" style="width:100%;margin-bottom:9px">
+ <select id="reviewRating" style="width:100%;margin-bottom:9px"><option value="5">★★★★★ 아주 맛있었어요</option><option value="4">★★★★☆ 맛있었어요</option><option value="3">★★★☆☆ 보통이에요</option><option value="2">★★☆☆☆ 아쉬웠어요</option><option value="1">★☆☆☆☆ 다음엔 더 맛있길!</option></select>
+ <textarea id="reviewText" maxlength="240" placeholder="오늘 급식은 어땠나요? (최대 240자)"></textarea>
+ <button class="btn" style="margin-top:10px" onclick="addReview()">리뷰 등록하기</button><div id="reviewList" style="margin-top:16px"></div></div>
 </section>
 
 <section class="panel" id="panel-nutrition">
-  <div class="card">
-    <h2>오늘의 영양 정보 ✿</h2>
-    <div id="nutritionContent" class="empty">급식 정보를 불러오면 영양 정보가 표시됩니다.</div>
-    <p class="section-note">나이스에서 제공하는 영양 정보를 표시합니다.</p>
-  </div>
+ <div class="card"><div class="card-head"><div><div class="kicker">NUTRITION INFORMATION</div><h2>오늘의 영양 정보</h2></div>✿</div>
+ <div id="nutritionContent" class="empty">급식 정보를 불러오면 영양 정보가 표시됩니다.</div>
+ <p class="section-note" style="margin-top:12px">영양 정보는 나이스 급식 데이터에 제공된 값을 그대로 표시합니다. 일부 날짜에는 정보가 없을 수 있어요.</p></div>
 </section>
-
 <div class="footer">୨୧ 두근두근 급식실 · 오늘의 점심이 작은 행복이 되기를 ♡</div>
 </main>
-
 <div class="toast" id="toast"></div>
 
 <script>
-const NEIS_URL="https://open.neis.go.kr/hub/mealServiceDietInfo";
+// ── 학교 및 나이스 급식 설정 ─────────────────────────────
+const NEIS_URL = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+const SCHOOL_INFO_URL = "https://open.neis.go.kr/hub/schoolInfo";
+const DEFAULT_SCHOOL = { name: "당곡고등학교", code: "7010073", officeCode: "B10", address: "서울특별시 관악구" };
+let selectedSchool;
+const NEIS_PARAMS = { Type: "json", MMEAL_SC_CODE: "2" };
 
-const NEIS_PARAMS={
-  Type:"json",
-  ATPT_OFCDC_SC_CODE:"B10",
-  SD_SCHUL_CODE:"7010073",
-  MMEAL_SC_CODE:"2"
-};
+// ── 구글 시트 주소: 기존 웹 앱 주소 유지 ───────────────────
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwUBTAbzl8sYfzhsPDPKUmjioV9e4QzTMiFoIwPw1SKqKjmJIt7zJG9SYqjUCBoM6Gx/exec";
 
-const SHEET_URL="https://script.google.com/macros/s/AKfycbwUBTAbzl8sYfzhsPDPKUmjioV9e4QzTMiFoIwPw1SKqKjmJIt7zJG9SYqjUCBoM6Gx/exec";
-
+// 시트와 주고받는 함수. 연결하지 못하면 화면 맨 위에 빨간 글씨로 알려 준다
+//   저장: await callSheet({ date: 급식 날짜 여덟 자리, menu: 메뉴 이름 })
+//   읽기: (await callSheet({ date: 급식 날짜 여덟 자리 })).counts  →  { 메뉴 이름: 하트 수 }
 async function callSheet(values) {
   const notice = document.getElementById("sheetNotice") || document.createElement("p");
   notice.id = "sheetNotice";
   notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
   document.body.prepend(notice);
-  if (values.menu) { notice.textContent = ""; document.body.inert = true; }
+  if (values.menu) { notice.textContent = ""; document.body.inert = true; }   // 저장하는 동안 두 번 눌리지 않게 잠근다
   let result;
   try {
     result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
@@ -1087,670 +265,245 @@ async function callSheet(values) {
   return { counts: {}, ...result };
 }
 
-const $=id=>document.getElementById(id);
-
-const todayKST=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
-
-const toYmd=date=>date.replaceAll("-","");
-
-const loadJSON=(key,fallback)=>{
-  try {
-    return JSON.parse(localStorage.getItem(key))??fallback;
-  } catch {
-    return fallback;
-  }
-};
-
-const saveJSON=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-
-let currentMeal=null;
-let currentCounts={};
-let calendarCursor=new Date(todayKST()+"T12:00:00");
-let knownMeals=loadJSON("dd_meal_book",{});
-let favorites=loadJSON("dd_favorites",[]);
-let reviews=loadJSON("dd_reviews",[]);
-let personalHearts=loadJSON("dd_personal_hearts",0);
-let cupWins=loadJSON("dd_cup_wins",0);
-let cupRound=[];
-let currentCupPair=[];
-let cupMatches=0;
-
-function toast(message) {
-  const el=$("toast");
-  el.textContent=message;
-  el.classList.add("show");
-  setTimeout(()=>el.classList.remove("show"),2300);
-}
-
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function showTab(name) {
-  document.querySelectorAll(".tab").forEach(button=>{
-    button.classList.toggle("active",button.dataset.tab===name);
-  });
-
-  document.querySelectorAll(".panel").forEach(panel=>{
-    panel.classList.toggle("active",panel.id==="panel-"+name);
-  });
-
-  if(name==="calendar") renderCalendar();
-  if(name==="monthly") loadMonthlyRanking();
-  if(name==="book") renderBook();
-  if(name==="stats") renderStats();
-  if(name==="review") renderReviews();
-  if(name==="cup") startCup();
-}
-
-document.querySelectorAll(".tab").forEach(button=>{
-  button.addEventListener("click",()=>showTab(button.dataset.tab));
-});
-
-async function fetchMeal(ymd) {
-  const params=new URLSearchParams({...NEIS_PARAMS,MLSV_YMD:ymd});
-  const response=await fetch(NEIS_URL+"?"+params.toString());
-
-  if(!response.ok) throw new Error("나이스 연결 실패");
-
+// ── 서울시 학교 검색 및 선택 ──────────────────────────────
+let schoolSearchTimer = null;
+async function searchSchools(){
+ const keyword=$("schoolSearch").value.trim();
+ const box=$("schoolResults");
+ if(keyword.length<2){box.innerHTML='<div class="school-result">학교 이름을 두 글자 이상 입력해 주세요.</div>';box.classList.add("show");return;}
+ box.innerHTML='<div class="school-result">서울시 학교를 검색하고 있어요…</div>';box.classList.add("show");
+ try{
+  const params=new URLSearchParams({Type:"json",pIndex:"1",pSize:"30",ATPT_OFCDC_SC_CODE:"B10",SCHUL_NM:keyword});
+  const response=await fetch(SCHOOL_INFO_URL+"?"+params);
+  if(!response.ok)throw new Error("학교 검색 서버 연결 실패");
   const data=await response.json();
+  const rows=data.schoolInfo?.[1]?.row||[];
+  if(!rows.length){box.innerHTML='<div class="school-result">검색 결과가 없어요. 학교 이름을 다시 확인해 주세요.</div>';return;}
+  box.innerHTML=rows.map(row=>{
+   const item={name:row.SCHUL_NM||"이름 없음",code:row.SD_SCHUL_CODE,officeCode:row.ATPT_OFCDC_SC_CODE||"B10",address:row.ORG_RDNMA||row.LCTN_SC_NM||"서울특별시"};
+   return `<button type="button" class="school-result" data-school="${encodeURIComponent(JSON.stringify(item))}"><strong>${escapeHTML(item.name)}</strong><br><small>${escapeHTML(item.address)} · ${escapeHTML(row.SCHUL_KND_SC_NM||"학교")}</small></button>`;
+  }).join("");
+  box.querySelectorAll("[data-school]").forEach(button=>button.addEventListener("click",()=>{const school=JSON.parse(decodeURIComponent(button.dataset.school));chooseSchool(school);}));
+ }catch(error){box.innerHTML='<div class="school-result">학교 검색에 실패했어요. 잠시 후 다시 시도해 주세요.</div>';toast("학교 정보를 불러오지 못했어요.");}
+}
+function chooseSchool(school){
+ if(!school?.code||!school?.name)return;
+ selectedSchool=school;saveJSON("dd_selected_school",selectedSchool);
+ myVotes=loadJSON("dd_my_votes_"+selectedSchool.code,selectedSchool.code==="7010073"?loadJSON("dd_my_votes",{}):{});
+ knownMeals=loadJSON("dd_meal_book_"+selectedSchool.code,{});
+ $("schoolCurrent").innerHTML=`선택한 학교: <strong>${escapeHTML(selectedSchool.name)}</strong>`;
+ $("schoolResults").classList.remove("show");$("schoolSearch").value="";
+ toast(selectedSchool.name+" 선택 완료 ♡");
+ loadMeal($("mealDate").value||todayKST());
+}
+$("schoolSearchBtn").addEventListener("click",searchSchools);
+$("schoolSearch").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();searchSchools();}});
+$("schoolSearch").addEventListener("input",()=>{clearTimeout(schoolSearchTimer);schoolSearchTimer=setTimeout(()=>{if($("schoolSearch").value.trim().length>=2)searchSchools();else $("schoolResults").classList.remove("show");},350);});
+document.addEventListener("click",event=>{if(!event.target.closest(".school-search-wrap"))$("schoolResults").classList.remove("show");});
 
-  if(data.RESULT&&data.RESULT.CODE==="INFO-200") return null;
+// ── 공통 상태 및 저장 ─────────────────────────────────────
+const $ = id => document.getElementById(id);
+const todayKST = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
+const toYmd = d => d.replaceAll("-","");
+const fromYmd = s => `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
+const loadJSON = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const saveJSON = (key, value) => localStorage.setItem(key,JSON.stringify(value));
+selectedSchool = loadJSON("dd_selected_school", DEFAULT_SCHOOL);
+let currentMeal = null;
+let currentCounts = {};
+let calendarCursor = new Date(todayKST()+"T12:00:00");
+let knownMeals = loadJSON("dd_meal_book_"+selectedSchool.code,{});
+let favorites = loadJSON("dd_favorites",[]);
+let reviews = loadJSON("dd_reviews",[]);
+let personalHearts = loadJSON("dd_personal_hearts",0);
+let myVotes = loadJSON("dd_my_votes_" + selectedSchool.code, selectedSchool.code==="7010073"?loadJSON("dd_my_votes",{}):{});
+let cupWins = loadJSON("dd_cup_wins",0);
+let cupRound = [];
+let cupIndex = 0;
+let cupWinner = "";
+let cupMatches = 0;
 
-  const row=data.mealServiceDietInfo?.[1]?.row?.[0];
-  if(!row) return null;
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function showTab(name){
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));
+ if(name==="calendar") renderCalendar();
+ if(name==="monthly") loadMonthlyRanking();
+ if(name==="book") renderBook();
+ if(name==="stats") renderStats();
+ if(name==="review") renderReviews();
+ if(name==="cup") startCup();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
-  const raw=(row.DDISH_NM||"").replace(/<br\s*\/?>/gi,"\n");
-
-  const menus=raw.split("\n")
-    .map(menu=>menu.replace(/\([0-9.,\s]*\)/g,"").trim())
-    .filter(Boolean);
-
-  return {
-    date:ymd,
-    menus,
-    calorie:row.CAL_INFO||"",
-    nutrition:row.NTR_INFO||"",
-    origin:row.ORPLC_INFO||""
-  };
+async function fetchMeal(ymd){
+ const params=new URLSearchParams({...NEIS_PARAMS,ATPT_OFCDC_SC_CODE:selectedSchool.officeCode,SD_SCHUL_CODE:selectedSchool.code,MLSV_YMD:ymd});
+ const response=await fetch(NEIS_URL+"?"+params.toString());
+ if(!response.ok) throw new Error("나이스 서버에 연결할 수 없습니다.");
+ const data=await response.json();
+ if(data.RESULT && data.RESULT.CODE==="INFO-200") return null;
+ const row=data.mealServiceDietInfo?.[1]?.row?.[0];
+ if(!row) return null;
+ const raw=(row.DDISH_NM||"").replace(/<br\s*\/?>/gi,"\n");
+ const menus=raw.split("\n").map(x=>x.replace(/\([0-9.,\s]*\)/g,"").trim()).filter(Boolean);
+ return {date:ymd,menus,calorie:row.CAL_INFO||"",nutrition:row.NTR_INFO||"",origin:row.ORPLC_INFO||""};
+}
+async function loadMeal(date){
+   $("mealContent").innerHTML='<div class="empty">급식 정보를 불러오는 중이에요… ✧</div>';
+ $("mealDate").value=date;
+ $("todayLabel").textContent=date===todayKST()?"오늘의 점심":date.replaceAll("-",".")+" 점심";
+ try{
+  const meal=await fetchMeal(toYmd(date));
+  currentMeal=meal;
+  if(!meal){$("mealContent").innerHTML='<div class="empty">이 날짜에는 등록된 점심 급식이 없어요.<br>다른 날짜를 선택해 주세요 ♡</div>';$("menuCount").textContent="0";$("calorieValue").textContent="—";$("nutritionContent").innerHTML='<div class="empty">해당 날짜의 영양 정보가 없습니다.</div>';$("todayRanking").textContent="급식이 없는 날이에요.";return;}
+  knownMeals[date]=[...new Set([...(knownMeals[date]||[]),...meal.menus])];saveJSON("dd_meal_book_"+selectedSchool.code,knownMeals);
+  renderMeal(meal);
+ }catch(e){currentMeal=null;$("mealContent").innerHTML='<div class="empty">급식 정보를 불러오지 못했어요.<br>인터넷 연결이나 나이스 API 상태를 확인해 주세요.</div>';toast("급식 정보를 불러오지 못했어요.");}
+}
+function renderMeal(meal){
+ $("mealContent").innerHTML=`<div class="menu-list">${meal.menus.map((m,i)=>`<div class="menu-item" style="animation-delay:${i*45}ms"><span>${escapeHTML(m)}</span><button class="heart" data-menu="${escapeAttr(m)}" title="하트 누르기">♡</button></div>`).join("")}</div><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="section-note">오늘의 총 열량</span><span class="calorie">${escapeHTML(meal.calorie||"정보 없음")}</span></div>`;
+ $("menuCount").textContent=meal.menus.length+"개";$("calorieValue").textContent=meal.calorie?meal.calorie.replace(/\s/g,""):"—";
+ $("mealContent").querySelectorAll(".heart").forEach(btn=>{
+  const voted=(myVotes[toYmd(meal.date)]||[]).includes(btn.dataset.menu);
+  if(voted){btn.classList.add("done");btn.textContent="♥";btn.disabled=true;btn.title="이미 하트를 보냈어요";}
+  btn.addEventListener("click",()=>addHeart(btn.dataset.menu,btn));
+ });
+ renderNutrition(meal);loadTodayCounts();renderBook();renderStats();randomMenu();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHTML(s)}
+async function addHeart(menu,button){
+ if(!currentMeal)return;
+ const date=toYmd(currentMeal.date);
+ const votedToday=myVotes[date]||[];
+ if(votedToday.includes(menu)){
+  button.classList.add("done");button.textContent="♥";button.disabled=true;
+  toast("이 메뉴에는 이미 하트를 보냈어요 ♡");
+  return;
+ }
+ button.disabled=true;
+ try{
+  const result=await callSheet({date,menu});
+  if(result.ok===false)throw new Error(result.error||"저장 실패");
+  myVotes[date]=[...votedToday,menu];
+  saveJSON("dd_my_votes_" + selectedSchool.code,myVotes);
+  button.classList.add("done");button.textContent="♥";button.title="이미 하트를 보냈어요";
+  personalHearts++;saveJSON("dd_personal_hearts",personalHearts);
+  toast("하트를 보냈어요! ♡");
+  await loadTodayCounts();renderStats();
+ }catch(e){
+  button.disabled=false;
+  toast("하트를 저장하지 못했어요. 시트 연결을 확인해 주세요.");
+ }
+}
+async function readCounts(date){
+ try{const result=await callSheet({date});return result.counts||{};}catch{return {};}
+}
+async function loadTodayCounts(){
+ if(!currentMeal)return;
+ currentCounts=await readCounts(toYmd(currentMeal.date));
+ const total=Object.values(currentCounts).reduce((a,b)=>a+(Number(b)||0),0);
+ $("todayHearts").textContent=total;
+ const sorted=Object.entries(currentCounts).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,5);
+ $("todayRanking").innerHTML=sorted.length?sorted.map(([name,count],i)=>rankHTML(name,count,i,sorted[0][1])).join(""):"아직 하트 기록이 없어요. 첫 번째 하트를 보내 보세요!";
+ const myTodayVotes=myVotes[toYmd(currentMeal.date)]||[];
+ document.querySelectorAll(".heart").forEach(b=>{
+  const mine=myTodayVotes.includes(b.dataset.menu);
+  b.classList.toggle("done",mine);
+  b.textContent=mine?"♥":"♡";
+  b.disabled=mine;
+  b.title=mine?"이미 하트를 보냈어요":"하트 누르기";
+ });
+}
+function rankHTML(name,count,i,max){return `<div class="rank-row"><div class="rank-no">${i+1}</div><div><strong>${escapeHTML(name)}</strong><div class="bar"><i style="--w:${Math.max(4,Number(count)/Math.max(1,Number(max))*100)}%;width:var(--w)"></i></div></div><b>${Number(count)||0} ♡</b></div>`}
+function shiftDate(n){const d=new Date($("mealDate").value+"T12:00:00");d.setDate(d.getDate()+n);loadMeal(d.toLocaleDateString("sv-SE"))}
+function setToday(){loadMeal(todayKST())}
+$("mealDate").addEventListener("change",e=>loadMeal(e.target.value));
+function randomMenu(){if(!currentMeal?.menus?.length){$("randomPick").textContent="메뉴를 불러오면 추천해 드릴게요.";return;}const m=currentMeal.menus[Math.floor(Math.random()*currentMeal.menus.length)];$("randomPick").innerHTML=`<div style="font:600 20px 'Noto Serif KR',serif;color:var(--accent)">${escapeHTML(m)}</div><p class="section-note">오늘은 이 메뉴에 도전해 보는 건 어때요?</p>`}
+function renderNutrition(meal){
+ const raw=meal.nutrition||"";
+ if(!raw){$("nutritionContent").innerHTML='<div class="empty">나이스에서 제공하는 영양 정보가 없는 날짜예요.</div>';return;}
+ const items=raw.split(/<br\s*\/?>|\n/gi).map(s=>s.trim()).filter(Boolean);
+ $("nutritionContent").innerHTML=`<div class="nutrition-grid">${items.map(item=>{const p=item.split(":");return `<div class="nutrient">${escapeHTML(p[0]||"영양 정보")}<b>${escapeHTML(p.slice(1).join(":").trim()||"—")}</b></div>`}).join("")}</div>`;
+ if(meal.origin){$("nutritionContent").innerHTML+=`<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--accent);font-size:13px">원산지 정보 보기</summary><p class="section-note">${escapeHTML(meal.origin.replace(/<br\s*\/?>/gi," · "))}</p></details>`;}
 }
 
-async function loadMeal(date) {
-  $("mealDate").value=date;
-  $("mealContent").innerHTML='<div class="empty">급식 정보를 불러오는 중이에요… ✧</div>';
-  $("todayLabel").textContent=date===todayKST()?"오늘의 점심":date.replaceAll("-",".")+" 점심";
-
-  try {
-    const meal=await fetchMeal(toYmd(date));
-    currentMeal=meal;
-
-    if(!meal) {
-      $("mealContent").innerHTML='<div class="empty">이 날짜에는 등록된 점심 급식이 없어요.<br>다른 날짜를 선택해 주세요 ♡</div>';
-      $("menuCount").textContent="0";
-      $("calorieValue").textContent="—";
-      $("nutritionContent").innerHTML='<div class="empty">영양 정보가 없습니다.</div>';
-      $("todayRanking").textContent="급식이 없는 날이에요.";
-      return;
-    }
-
-    knownMeals[date]=[...new Set([...(knownMeals[date]||[]),...meal.menus])];
-    saveJSON("dd_meal_book",knownMeals);
-    renderMeal(meal);
-
-  } catch(error) {
-    currentMeal=null;
-    $("mealContent").innerHTML='<div class="empty">급식 정보를 불러오지 못했어요.<br>인터넷 연결이나 나이스 API 상태를 확인해 주세요.</div>';
-    toast("급식 정보를 불러오지 못했어요.");
-  }
+// ── 캘린더 ───────────────────────────────────────────────
+function changeMonth(n){calendarCursor.setMonth(calendarCursor.getMonth()+n);renderCalendar()}
+async function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();
+ $("calendarTitle").textContent=`${y}년 ${m+1}월`;
+ const first=new Date(y,m,1),last=new Date(y,m+1,0),start=first.getDay();
+ let html=["일","월","화","수","목","금","토"].map(x=>`<div class="day-name">${x}</div>`).join("");
+ for(let i=0;i<start;i++)html+='<div class="day-cell muted"></div>';
+ for(let d=1;d<=last.getDate();d++){
+  const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  const isToday=date===todayKST(),has=!!knownMeals[date];
+  html+=`<button class="day-cell ${isToday?"today":""} ${has?"has-meal":""}" onclick="loadMeal('${date}');showTab('meal')">${d}</button>`;
+ }
+ $("calendarGrid").innerHTML=html;
+ const checks=[];
+ for(let d=1;d<=last.getDate();d++){const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;const dow=new Date(date+"T12:00:00").getDay();if(dow!==0&&dow!==6&&date<=todayKST()&&!knownMeals[date])checks.push(date);}
+ for(const date of checks.slice(0,12)){
+  try{const meal=await fetchMeal(toYmd(date));if(meal){knownMeals[date]=meal.menus;saveJSON("dd_meal_book_"+selectedSchool.code,knownMeals);const d=Number(date.slice(-2));const cell=[...$("calendarGrid").querySelectorAll(".day-cell")].find(x=>x.textContent===String(d)&&!x.classList.contains("muted"));if(cell)cell.classList.add("has-meal");}}catch{}
+ }
 }
 
-function renderMeal(meal) {
-  $("mealContent").innerHTML=`
-    <div class="menu-list">
-      ${meal.menus.map((menu,index)=>`
-        <div class="menu-item" style="animation-delay:${index*45}ms">
-          <span>${escapeHTML(menu)}</span>
-          <button class="heart" data-menu="${escapeHTML(menu)}">♡</button>
-        </div>
-      `).join("")}
-    </div>
-    <div style="margin-top:16px;display:flex;justify-content:space-between">
-      <span class="section-note">오늘의 총 열량</span>
-      <span class="calorie">${escapeHTML(meal.calorie||"정보 없음")}</span>
-    </div>
-  `;
-
-  $("menuCount").textContent=meal.menus.length+"개";
-  $("calorieValue").textContent=meal.calorie?meal.calorie.replace(/\s/g,""):"—";
-
-  document.querySelectorAll(".heart").forEach(button=>{
-    button.addEventListener("click",()=>addHeart(button.dataset.menu,button));
-  });
-
-  renderNutrition(meal);
-  loadTodayCounts();
-  renderBook();
-  renderStats();
-  randomMenu();
+// ── 월간 랭킹 ────────────────────────────────────────────
+function allBookMenus(){const counts={};Object.values(knownMeals).forEach(list=>(list||[]).forEach(m=>counts[m]=(counts[m]||0)+1));return Object.entries(counts).sort((a,b)=>b[1]-a[1]);}
+function renderBook(){
+ const list=allBookMenus();$("bookCount").textContent=list.length+"개 수집";
+ $("bookItems").innerHTML=list.length?list.map(([name,count])=>`<span class="menu-chip">✿ ${escapeHTML(name)} <small>×${count}</small></span>`).join(""):'<div class="empty">아직 도감이 비어 있어요.<br>급식 날짜를 확인하면 메뉴가 자동으로 모여요.</div>';
+}
+function renderStats(){
+ const list=allBookMenus();$("statBook").textContent=list.length;$("statHearts").textContent=personalHearts;$("statReviews").textContent=reviews.length;$("statCup").textContent=cupWins;
+ $("favoriteCount").textContent=favorites.length;
+ $("favoriteList").innerHTML=favorites.length?favorites.map(m=>`<span class="menu-chip">♡ ${escapeHTML(m)}</span>`).join(""):"아직 찜한 메뉴가 없어요.";
+ $("collectionProgress").innerHTML=`<div class="section-note">현재 ${list.length}가지 메뉴를 만났어요.</div><div class="bar" style="height:12px;margin-top:10px"><i style="--w:${Math.min(100,list.length/100*100)}%;width:var(--w)"></i></div>`;
 }
 
-function shiftDate(amount) {
-  const date=new Date($("mealDate").value+"T12:00:00");
-  date.setDate(date.getDate()+amount);
-  loadMeal(date.toLocaleDateString("sv-SE"));
+// ── 월드컵 ───────────────────────────────────────────────
+function startCup(){
+ if(!currentMeal?.menus?.length){$("tournamentArea").innerHTML='<div class="empty">오늘 급식을 먼저 불러와 주세요.</div>';return;}
+ cupRound=[...currentMeal.menus].sort(()=>Math.random()-.5);cupIndex=0;cupWinner="";cupMatches=0;
+ if(cupRound.length<2){$("tournamentArea").innerHTML='<div class="empty">대결하려면 메뉴가 두 가지 이상 필요해요.</div>';return;}
+ renderCupMatch();
+}
+function renderCupMatch(){
+ if(cupRound.length===1){cupWinner=cupRound[0];$("tournamentArea").innerHTML=`<div class="empty"><div style="font-size:30px">🏆</div><h2>오늘의 우승 메뉴</h2><h2 style="color:var(--accent);margin:12px">${escapeHTML(cupWinner)}</h2><p>나의 취향 월드컵 우승!</p><button class="btn" onclick="startCup()">다시 하기 ↻</button></div>`;cupWins++;saveJSON("dd_cup_wins",cupWins);renderStats();return;}
+ const a=cupRound.shift(),b=cupRound.shift();
+ $("tournamentArea").innerHTML=`<div class="kicker" style="text-align:center;margin-bottom:12px">MATCH ${cupMatches+1}</div><div class="match"><button onclick="chooseCup('${escapeAttr(a)}')">♡<br><strong>${escapeHTML(a)}</strong><br><em>선택하기</em></button><span>VS</span><button onclick="chooseCup('${escapeAttr(b)}')">♡<br><strong>${escapeHTML(b)}</strong><br><em>선택하기</em></button></div><p class="section-note" style="text-align:center;margin-top:14px">더 먹고 싶은 메뉴를 골라 주세요.</p>`;
+ window._cupPair=[a,b];
+}
+function chooseCup(name){cupRound.push(name);cupMatches++;renderCupMatch();}
+
+// ── 리뷰 ─────────────────────────────────────────────────
+function addReview(){
+ const text=$("reviewText").value.trim();if(!text){toast("리뷰 내용을 입력해 주세요.");return;}
+ reviews.unshift({name:$("reviewName").value.trim()||"익명",rating:Number($("reviewRating").value),text,date:todayKST()});
+ saveJSON("dd_reviews",reviews);$("reviewText").value="";renderReviews();renderStats();toast("리뷰를 저장했어요 ♡");
+}
+function renderReviews(){
+ $("reviewList").innerHTML=reviews.length?reviews.map(r=>`<div class="review"><strong>${escapeHTML(r.name)}</strong> <span style="color:var(--accent2)">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span><br><small>${escapeHTML(r.date)}</small><p>${escapeHTML(r.text)}</p></div>`).join(""):'<div class="empty">첫 번째 리뷰를 남겨 보세요 ♡</div>';
 }
 
-function setToday() {
-  loadMeal(todayKST());
+// ── 공유 및 테마 ─────────────────────────────────────────
+async function shareMeal(){
+ const date=$("mealDate").value||todayKST(),meal=currentMeal;
+ const text=meal?`두근두근 급식실 ♡\n${date} 점심\n${meal.menus.join("\n")}\n총 열량: ${meal.calorie||"정보 없음"}`:`두근두근 급식실 ♡\n${date} 급식 정보를 확인해 보세요!`;
+ try{if(navigator.share)await navigator.share({title:"두근두근 급식실",text});else{await navigator.clipboard.writeText(text);toast("급식 정보를 복사했어요!");}}catch(e){if(e.name!=="AbortError")toast("공유를 완료하지 못했어요.");}
 }
-
-$("mealDate").addEventListener("change",event=>loadMeal(event.target.value));
-
-async function addHeart(menu,button) {
-  if(!currentMeal) return;
-  button.disabled=true;
-
-  try {
-    const result=await callSheet({date:toYmd(currentMeal.date),menu:menu});
-
-    if(result.ok===false) throw new Error(result.error);
-
-    button.classList.add("done");
-    button.textContent="♥";
-
-    personalHearts++;
-    saveJSON("dd_personal_hearts",personalHearts);
-
-    toast("하트를 보냈어요! ♡");
-    await loadTodayCounts();
-    renderStats();
-
-  } catch(error) {
-    toast("하트를 저장하지 못했어요. 시트 연결을 확인해 주세요.");
-  } finally {
-    button.disabled=false;
-  }
-}
-
-async function readCounts(date) {
-  const result=await callSheet({date});
-  return result.counts||{};
-}
-
-async function loadTodayCounts() {
-  if(!currentMeal) return;
-
-  currentCounts=await readCounts(toYmd(currentMeal.date));
-
-  const total=Object.values(currentCounts).reduce((a,b)=>a+(Number(b)||0),0);
-  $("todayHearts").textContent=total;
-
-  const sorted=Object.entries(currentCounts)
-    .sort((a,b)=>Number(b[1])-Number(a[1]))
-    .slice(0,5);
-
-  $("todayRanking").innerHTML=sorted.length
-    ?sorted.map(([name,count],index)=>rankHTML(name,count,index,sorted[0][1])).join("")
-    :"아직 하트 기록이 없어요. 첫 번째 하트를 보내 보세요!";
-
-  document.querySelectorAll(".heart").forEach(button=>{
-    if(Number(currentCounts[button.dataset.menu])>0) {
-      button.classList.add("done");
-      button.textContent="♥";
-    }
-  });
-}
-
-function rankHTML(name,count,index,max) {
-  const width=Math.max(4,Number(count)/Math.max(1,Number(max))*100);
-  return `
-    <div class="rank-row">
-      <div class="rank-no">${index+1}</div>
-      <div>
-        <strong>${escapeHTML(name)}</strong>
-        <div class="bar"><i style="width:${width}%"></i></div>
-      </div>
-      <b>${Number(count)||0} ♡</b>
-    </div>
-  `;
-}
-
-function randomMenu() {
-  if(!currentMeal?.menus?.length) return;
-
-  const menu=currentMeal.menus[Math.floor(Math.random()*currentMeal.menus.length)];
-
-  $("randomPick").innerHTML=`
-    <div style="font-size:21px;color:var(--accent)">${escapeHTML(menu)}</div>
-    <p class="section-note">오늘은 이 메뉴에 도전해 보는 건 어때요?</p>
-  `;
-}
-
-function renderNutrition(meal) {
-  const raw=meal.nutrition||"";
-
-  if(!raw) {
-    $("nutritionContent").innerHTML='<div class="empty">나이스에서 제공하는 영양 정보가 없는 날짜예요.</div>';
-    return;
-  }
-
-  const items=raw.split(/<br\s*\/?>|\n/gi).map(item=>item.trim()).filter(Boolean);
-
-  $("nutritionContent").innerHTML=`
-    <div class="nutrition-grid">
-      ${items.map(item=>{
-        const parts=item.split(":");
-        return `<div class="nutrient">${escapeHTML(parts[0]||"영양 정보")}<b>${escapeHTML(parts.slice(1).join(":").trim()||"—")}</b></div>`;
-      }).join("")}
-    </div>
-  `;
-
-  if(meal.origin) {
-    $("nutritionContent").innerHTML+=`
-      <details style="margin-top:14px">
-        <summary>원산지 정보 보기</summary>
-        <p class="section-note">${escapeHTML(meal.origin.replace(/<br\s*\/?>/gi," · "))}</p>
-      </details>
-    `;
-  }
-}
-
-function changeMonth(amount) {
-  calendarCursor.setMonth(calendarCursor.getMonth()+amount);
-  renderCalendar();
-}
-
-function renderCalendar() {
-  const year=calendarCursor.getFullYear();
-  const month=calendarCursor.getMonth();
-
-  $("calendarTitle").textContent=`${year}년 ${month+1}월`;
-
-  const first=new Date(year,month,1);
-  const last=new Date(year,month+1,0);
-
-  let html=["일","월","화","수","목","금","토"].map(day=>`<div class="day-name">${day}</div>`).join("");
-
-  for(let i=0;i<first.getDay();i++) html+='<div class="day-cell"></div>';
-
-  for(let day=1;day<=last.getDate();day++) {
-    const date=`${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
-    const today=date===todayKST();
-    const hasMeal=!!knownMeals[date];
-
-    html+=`
-      <button class="day-cell ${today?"today":""} ${hasMeal?"has-meal":""}" onclick="loadMeal('${date}');showTab('meal')">
-        ${day}
-      </button>
-    `;
-  }
-
-  $("calendarGrid").innerHTML=html;
-}
-
-$("rankMonth").value=todayKST().slice(0,7);
-
-async function loadMonthlyRanking() {
-  const month=$("rankMonth").value;
-  if(!month) return;
-
-  $("monthlyRanking").innerHTML='<div class="empty">월간 기록을 모으는 중이에요…</div>';
-
-  const [year,monthNumber]=month.split("-").map(Number);
-  const days=new Date(year,monthNumber,0).getDate();
-  const totals={};
-
-  for(let day=1;day<=days;day++) {
-    const date=`${year}${String(monthNumber).padStart(2,"0")}${String(day).padStart(2,"0")}`;
-
-    try {
-      const counts=await readCounts(date);
-      for(const [name,count] of Object.entries(counts)) {
-        totals[name]=(totals[name]||0)+(Number(count)||0);
-      }
-    } catch(error) {}
-  }
-
-  const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,10);
-
-  $("monthlyRanking").innerHTML=sorted.length
-    ?sorted.map(([name,count],index)=>rankHTML(name,count,index,sorted[0][1])).join("")
-    :'<div class="empty">아직 이달의 하트 기록이 없어요.</div>';
-}
-
-$("rankMonth").addEventListener("change",loadMonthlyRanking);
-
-function allBookMenus() {
-  const counts={};
-
-  Object.values(knownMeals).forEach(list=>{
-    (list||[]).forEach(menu=>counts[menu]=(counts[menu]||0)+1);
-  });
-
-  return Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-}
-
-function renderBook() {
-  const list=allBookMenus();
-  $("bookCount").textContent=list.length+"개 수집";
-
-  $("bookItems").innerHTML=list.length
-    ?list.map(([name,count])=>`<span class="menu-chip">✿ ${escapeHTML(name)} <small>×${count}</small></span>`).join("")
-    :'<div class="empty">아직 도감이 비어 있어요.</div>';
-}
-
-function startCup() {
-  if(!currentMeal?.menus?.length) {
-    $("tournamentArea").innerHTML='<div class="empty">오늘 급식을 먼저 불러와 주세요.</div>';
-    return;
-  }
-
-  cupRound=[...currentMeal.menus].sort(()=>Math.random()-.5);
-  cupMatches=0;
-
-  if(cupRound.length<2) {
-    $("tournamentArea").innerHTML='<div class="empty">대결하려면 메뉴가 두 가지 이상 필요해요.</div>';
-    return;
-  }
-
-  renderCupMatch();
-}
-
-function renderCupMatch() {
-  if(cupRound.length===1) {
-    const winner=cupRound[0];
-
-    $("tournamentArea").innerHTML=`
-      <div class="empty">
-        <div style="font-size:30px">🏆</div>
-        <h2>오늘의 우승 메뉴</h2>
-        <h2 style="color:var(--accent)">${escapeHTML(winner)}</h2>
-        <p>나의 취향 월드컵 우승!</p>
-        <button class="btn" onclick="startCup()">다시 하기 ↻</button>
-      </div>
-    `;
-
-    cupWins++;
-    saveJSON("dd_cup_wins",cupWins);
-    renderStats();
-    return;
-  }
-
-  const a=cupRound.shift();
-  const b=cupRound.shift();
-  currentCupPair=[a,b];
-
-  $("tournamentArea").innerHTML=`
-    <div style="text-align:center;margin-bottom:12px">MATCH ${cupMatches+1}</div>
-    <div class="match">
-      <button onclick="chooseCup(0)">♡<br><strong>${escapeHTML(a)}</strong><br>선택하기</button>
-      <span>VS</span>
-      <button onclick="chooseCup(1)">♡<br><strong>${escapeHTML(b)}</strong><br>선택하기</button>
-    </div>
-  `;
-}
-
-function chooseCup(index) {
-  cupRound.push(currentCupPair[index]);
-  cupMatches++;
-  renderCupMatch();
-}
-
-function addReview() {
-  const text=$("reviewText").value.trim();
-
-  if(!text) {
-    toast("리뷰 내용을 입력해 주세요.");
-    return;
-  }
-
-  reviews.unshift({
-    name:$("reviewName").value.trim()||"익명",
-    rating:Number($("reviewRating").value),
-    text,
-    date:todayKST()
-  });
-
-  saveJSON("dd_reviews",reviews);
-  $("reviewText").value="";
-  renderReviews();
-  renderStats();
-  toast("리뷰를 저장했어요 ♡");
-}
-
-function renderReviews() {
-  $("reviewList").innerHTML=reviews.length
-    ?reviews.map(review=>`
-      <div class="review">
-        <strong>${escapeHTML(review.name)}</strong>
-        <span style="color:var(--accent2)">${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</span>
-        <br><small>${escapeHTML(review.date)}</small>
-        <p>${escapeHTML(review.text)}</p>
-      </div>
-    `).join("")
-    :'<div class="empty">첫 번째 리뷰를 남겨 보세요 ♡</div>';
-}
-
-function renderStats() {
-  const list=allBookMenus();
-
-  $("statBook").textContent=list.length;
-  $("statHearts").textContent=personalHearts;
-  $("statReviews").textContent=reviews.length;
-  $("statCup").textContent=cupWins;
-  $("favoriteCount").textContent=favorites.length;
-
-  $("favoriteList").innerHTML=favorites.length
-    ?favorites.map(menu=>`<span class="menu-chip">♡ ${escapeHTML(menu)}</span>`).join("")
-    :"아직 찜한 메뉴가 없어요.";
-
-  $("collectionProgress").innerHTML=`
-    <p class="section-note">현재 ${list.length}가지 메뉴를 만났어요.</p>
-    <div class="bar" style="height:12px"><i style="width:${Math.min(100,list.length)}%"></i></div>
-  `;
-}
-
-async function shareMeal() {
-  const date=$("mealDate").value||todayKST();
-
-  const text=currentMeal
-    ?`두근두근 급식실 ♡\n${date} 점심\n${currentMeal.menus.join("\n")}\n총 열량: ${currentMeal.calorie||"정보 없음"}`
-    :`두근두근 급식실 ♡\n${date} 급식 정보를 확인해 보세요!`;
-
-  try {
-    if(navigator.share) {
-      await navigator.share({title:"두근두근 급식실",text});
-    } else {
-      await navigator.clipboard.writeText(text);
-      toast("급식 정보를 복사했어요!");
-    }
-  } catch(error) {
-    if(error.name!=="AbortError") toast("공유를 완료하지 못했어요.");
-  }
-}
-
-// 테마 설정
-
-const themeParticles={
-  spring:["🌸","✿","୨୧"],
-  summer:["🫧","✧","🌊"],
-  autumn:["🍂","🍁","✧"],
-  winter:["❄️","❅","✧"],
-  christmas:["❄️","🎄","✦"],
-  halloween:["🦇","✦","🎃"],
-  coquette:["🎀","♡","✧"],
-  elegant:["✧","🕯️","❋"],
-  cat:["🐾","🐱","♡"],
-  puppy:["🐶","🦴","♡"],
-  monochrome:["✦","◦","✧"],
-  lavender:["💜","✧","☁️"]
-};
-
-function setTheme(theme) {
-  document.body.className=theme;
-  $("themeSelect").value=theme;
-  saveJSON("dd_theme",theme);
-}
-
-$("themeSelect").addEventListener("change",event=>{
-  setTheme(event.target.value);
-});
-
-const savedTheme=loadJSON("dd_theme","spring");
-setTheme(savedTheme);
-
-// 테마 애니메이션
-
-setInterval(()=>{
-  const theme=document.body.className;
-  const set=themeParticles[theme]||themeParticles.spring;
-  const particle=document.createElement("span");
-
-  particle.className="particle";
-  particle.textContent=set[Math.floor(Math.random()*set.length)];
-  particle.style.left=Math.random()*100+"vw";
-  particle.style.fontSize=(12+Math.random()*13)+"px";
-  particle.style.animationDuration=(7+Math.random()*7)+"s";
-
-  document.body.appendChild(particle);
-
-  setTimeout(()=>particle.remove(),14500);
-},1150);
-
-// 오늘의 한마디
-
-const quotes=[
-  {
-    ko:"잘했고, 잘하고 있고, 앞으로도 잘할 거야.",
-    en:"You did well, you're doing well, and you'll do well.",
-    es:"Lo hiciste bien, lo estás haciendo bien y lo harás bien.",
-    ja:"今までよく頑張ったね。今も頑張っているし、これからも大丈夫。",
-    meaning:"지금까지의 노력도, 지금의 노력도, 앞으로의 가능성도 소중해."
-  },
-  {
-    ko:"천천히 가도 괜찮아. 멈추지만 않으면 돼.",
-    en:"It's okay to go slowly. Just keep going.",
-    es:"Está bien ir despacio. Solo sigue adelante.",
-    ja:"ゆっくりでも大丈夫。前に進み続けよう。",
-    meaning:"속도보다 중요한 건 나만의 방향으로 나아가는 거야."
-  },
-  {
-    ko:"너의 작은 노력은 절대 작지 않아.",
-    en:"Your little efforts are never little.",
-    es:"Tus pequeños esfuerzos nunca son pequeños.",
-    ja:"小さな努力も、決して小さくないよ。",
-    meaning:"오늘 해낸 작은 일도 충분히 의미 있어."
-  },
-  {
-    ko:"너만의 속도로 피어나면 돼.",
-    en:"Bloom at your own pace.",
-    es:"Florece a tu propio ritmo.",
-    ja:"自分のペースで花を咲かせよう。",
-    meaning:"다른 사람과 비교하지 않고 나만의 속도로."
-  },
-  {
-    ko:"오늘의 너도 충분히 소중해.",
-    en:"You are enough, just as you are today.",
-    es:"Eres suficiente tal como eres hoy.",
-    ja:"今日のあなたも、そのままで十分素敵だよ。",
-    meaning:"무언가를 더 해내야만 소중한 건 아니야."
-  },
-  {
-    ko:"실수도 성장의 한 페이지야.",
-    en:"Every mistake is a page in your growth.",
-    es:"Cada error es una página de tu crecimiento.",
-    ja:"失敗も成長の一ページだよ。",
-    meaning:"완벽하지 않아도 괜찮아. 배우면서 나아가면 돼."
-  },
-  {
-    ko:"작은 행복을 놓치지 않는 하루가 되길.",
-    en:"May you notice the little joys today.",
-    es:"Que hoy encuentres pequeñas alegrías.",
-    ja:"今日、小さな幸せに気づけますように。",
-    meaning:"평범한 하루에도 반짝이는 순간은 있어."
-  },
-  {
-    ko:"네가 걸어온 길을 잊지 마.",
-    en:"Don't forget how far you've come.",
-    es:"No olvides lo lejos que has llegado.",
-    ja:"ここまで歩いてきた自分を忘れないで。",
-    meaning:"지금까지 해 온 것도 분명 대단한 일이야."
-  }
-];
-
-let quoteIndex=0;
-let quoteLanguage="ko";
-
-function displayQuote() {
-  const quote=quotes[quoteIndex];
-  $("dailyQuote").textContent=quote[quoteLanguage];
-  $("quoteTranslation").textContent=quote.meaning;
-}
-
-function changeQuoteLanguage(language) {
-  quoteLanguage=language;
-  displayQuote();
-}
-
-function newQuote() {
-  let next=Math.floor(Math.random()*quotes.length);
-
-  if(quotes.length>1&&next===quoteIndex) {
-    next=(next+1)%quotes.length;
-  }
-
-  quoteIndex=next;
-  displayQuote();
-}
-
-// 오늘의 기분
-
-function saveMood(mood) {
-  saveJSON("dd_mood_"+todayKST(),mood);
-  $("moodResult").textContent="오늘의 기분: "+mood+" ♡";
-  toast("오늘의 기분을 기록했어요!");
-}
-
-const savedMood=loadJSON("dd_mood_"+todayKST(),"");
-
-if(savedMood) {
-  $("moodResult").textContent="오늘의 기분: "+savedMood+" ♡";
-}
-
-// 랜덤 미션
-
-const missions=[
-  "오늘 고마웠던 일을 하나 떠올려 보기 🌷",
-  "친구에게 따뜻한 말 한마디 건네기 💌",
-  "새로운 급식 메뉴에 도전하기 🍽",
-  "오늘의 하늘을 잠깐 바라보기 ☁️",
-  "좋아하는 노래 한 곡 듣기 🎧",
-  "오늘 해낸 일을 하나 기록하기 📖",
-  "잠깐 쉬면서 물 마시기 🫧",
-  "내일 기대되는 일 하나 생각하기 ✨",
-  "주변 사람에게 고맙다고 말하기 ♡",
-  "오늘의 작은 행복 하나 발견하기 🌸"
-];
-
-function newMission() {
-  $("missionText").textContent=
-    missions[Math.floor(Math.random()*missions.length)];
-}
-
-// 처음 실행
-
+$("themeSelect").addEventListener("change",e=>{document.body.className=e.target.value;saveJSON("dd_theme",e.target.value);});
+const savedTheme=loadJSON("dd_theme","spring");document.body.className=savedTheme;$("themeSelect").value=savedTheme;
+const particleSets={spring:["🌸","✿","୨୧"],summer:["🫧","✧","🌊"],autumn:["🍂","🍁","✧"],winter:["❄️","❅","✧"],christmas:["❄️","🎄","✦"],halloween:["🦇","✦","🎃"]};
+setInterval(()=>{const set=particleSets[document.body.className]||particleSets.spring;const p=document.createElement("span");p.className="particle";p.textContent=set[Math.floor(Math.random()*set.length)];p.style.left=Math.random()*100+"vw";p.style.fontSize=(12+Math.random()*13)+"px";p.style.animationDuration=(7+Math.random()*7)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),14500);},1150);
+
+// ── 시작 ─────────────────────────────────────────────────
+$("schoolCurrent").innerHTML=`선택한 학교: <strong>${escapeHTML(selectedSchool.name)}</strong>`;
 $("mealDate").value=todayKST();
 $("todayLabel").textContent="오늘의 점심 · "+todayKST().replaceAll("-",".");
-$("rankMonth").value=todayKST().slice(0,7);
-
-displayQuote();
-renderBook();
-renderStats();
-renderReviews();
 loadMeal(todayKST());
+renderBook();renderStats();renderReviews();
 </script>
-
 </body>
 </html>
