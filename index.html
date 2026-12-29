@@ -22,6 +22,10 @@ body.autumn{--bg:#f5efe6;--accent:#a96e3e;--accent2:#c58b55;--soft:#f2e4d2}
 body.winter{--bg:#eef2f7;--accent:#607b9b;--accent2:#9aafc8;--soft:#e1eaf4}
 body.christmas{--bg:#f2f3ed;--accent:#496b52;--accent2:#a94f4f;--soft:#e5eee5}
 body.halloween{--bg:#f0edf2;--accent:#76518a;--accent2:#d18a49;--soft:#e9e0ef}
+body.coquette{--bg:#f8f1f4;--paper:#fffdfd;--accent:#d69bad;--accent2:#bb7d98;--soft:#f8e8ef;--ink:#51404a;--line:#f0d8e2}
+body.elegant{--bg:#181713;--paper:#28251e;--accent:#d5b66f;--accent2:#c7a45c;--soft:#3b3426;--ink:#f4ead4;--muted:#b8aa8b;--line:#594b30}
+body.cat{--bg:#f2eff7;--paper:#fffefe;--accent:#987eae;--accent2:#b18ac2;--soft:#eae2f2;--ink:#51455e;--line:#e0d5ed}
+body.dog{--bg:#f7f0e6;--paper:#fffdf8;--accent:#b88658;--accent2:#d09a6a;--soft:#f0e1cf;--ink:#594331;--line:#e9d9c5}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .topbar{max-width:1180px;margin:auto;padding:22px 24px 8px;display:flex;align-items:center;justify-content:space-between;gap:15px}
@@ -30,7 +34,6 @@ button{cursor:pointer}
 .brand-name{font-family:'Noto Serif KR',serif;font-weight:700;font-size:18px;letter-spacing:-.8px}
 .brand-sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}
 .theme-select{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 13px;color:var(--ink);outline:none}
-
 .school-picker{max-width:1180px;margin:0 auto 18px;padding:0 24px}
 .school-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px 20px;box-shadow:var(--shadow)}
 .school-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -134,7 +137,7 @@ textarea{width:100%;min-height:85px;resize:vertical}
 <header class="topbar">
   <div class="brand"><div class="brand-mark">୨୧</div><div><div class="brand-name">두근두근 급식실</div><div class="brand-sub">DAILY MEAL JOURNAL</div></div></div>
   <select class="theme-select" id="themeSelect" aria-label="테마 선택">
-    <option value="spring">🌸 봄</option><option value="summer">🫧 여름</option><option value="autumn">🍂 가을</option><option value="winter">❄️ 겨울</option><option value="christmas">🎄 크리스마스</option><option value="halloween">🎃 할로윈</option>
+    <option value="coquette">🎀 Coquette</option><option value="elegant">🕯️ Elegant</option><option value="christmas">🎄 Christmas</option><option value="halloween">🎃 Halloween</option><option value="spring">🌸 Spring</option><option value="summer">🫧 Summer</option><option value="autumn">🍂 Autumn</option><option value="winter">❄️ Winter</option><option value="cat">🐱 Cat</option><option value="dog">🐶 Dog</option>
   </select>
 </header>
 <section class="school-picker">
@@ -152,6 +155,17 @@ textarea{width:100%;min-height:85px;resize:vertical}
   <div class="hero-date"><span class="date-pill" id="todayLabel">오늘의 점심</span><div class="hero-actions"><button class="btn" onclick="showTab('meal')">오늘 급식 보기</button><button class="btn ghost" onclick="shareMeal()">급식 공유 ↗</button></div></div>
  </div>
 </section>
+<section class="hero" style="margin-top:-4px">
+ <div class="card quote-card">
+  <div class="card-head"><div><div class="kicker">A LITTLE WORD FOR TODAY</div><h2>오늘의 한마디 ♡</h2></div><span class="date-pill">୨୧ 마음 충전</span></div>
+  <div id="dailyQuote" style="font:600 19px/1.7 'Noto Serif KR',serif;color:var(--accent);text-align:center;padding:10px 5px">잘했고, 잘하고 있고, 앞으로도 잘할 거야.</div>
+  <div id="quoteTranslation" class="section-note" style="text-align:center;white-space:pre-line">You have done well, you are doing well, and you will keep doing well.
+Lo has hecho bien, lo estás haciendo bien y seguirás haciéndolo bien.
+よく頑張ったね。今も頑張っているし、これからもきっと大丈夫。</div>
+  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost small" onclick="nextQuote()">다른 한마디 보기 ↻</button><button class="btn ghost small" onclick="showMood()">오늘의 기분 ✧</button><button class="btn ghost small" onclick="showMission()">작은 미션 뽑기 ♡</button></div>
+  <div id="quoteExtra" class="section-note" style="text-align:center;margin-top:10px"></div>
+ </div>
+</section>
 <main>
 <nav class="tabs" aria-label="메뉴">
  <button class="tab active" data-tab="meal">🍽 오늘 급식</button>
@@ -163,6 +177,7 @@ textarea{width:100%;min-height:85px;resize:vertical}
  <button class="tab" data-tab="review">♡ 리뷰</button>
  <button class="tab" data-tab="nutrition">✿ 영양 정보</button>
 </nav>
+
 <section class="panel active" id="panel-meal">
  <div class="grid">
   <div class="card">
@@ -173,7 +188,6 @@ textarea{width:100%;min-height:85px;resize:vertical}
   </div>
   <div>
    <div class="card"><div class="card-head"><div><div class="kicker">MEAL SNAPSHOT</div><h2>오늘의 한눈에 보기</h2></div>✧</div><div class="stat-grid">
-
     <div class="stat"><span>오늘의 메뉴</span><b id="menuCount">—</b></div><div class="stat"><span>총 열량</span><b id="calorieValue">—</b></div>
     <div class="stat"><span>받은 하트</span><b id="todayHearts">0</b></div><div class="stat"><span>내가 찜한 메뉴</span><b id="favoriteCount">0</b></div>
    </div></div>
@@ -235,6 +249,9 @@ textarea{width:100%;min-height:85px;resize:vertical}
 <div class="toast" id="toast"></div>
 
 <script>
+// ── 공통 DOM 도우미 ──────────────────────────────────────
+const $ = id => document.getElementById(id);
+
 // ── 학교 및 나이스 급식 설정 ─────────────────────────────
 const NEIS_URL = "https://open.neis.go.kr/hub/mealServiceDietInfo";
 const SCHOOL_INFO_URL = "https://open.neis.go.kr/hub/schoolInfo";
@@ -271,20 +288,34 @@ async function searchSchools(){
  const keyword=$("schoolSearch").value.trim();
  const box=$("schoolResults");
  if(keyword.length<2){box.innerHTML='<div class="school-result">학교 이름을 두 글자 이상 입력해 주세요.</div>';box.classList.add("show");return;}
- box.innerHTML='<div class="school-result">서울시 학교를 검색하고 있어요…</div>';box.classList.add("show");
+ box.innerHTML='<div class="school-result">서울시 학교 정보를 찾고 있어요…</div>';box.classList.add("show");
  try{
-  const params=new URLSearchParams({Type:"json",pIndex:"1",pSize:"30",ATPT_OFCDC_SC_CODE:"B10",SCHUL_NM:keyword});
-  const response=await fetch(SCHOOL_INFO_URL+"?"+params);
-  if(!response.ok)throw new Error("학교 검색 서버 연결 실패");
+  const params=new URLSearchParams();
+  params.set("Type","json");params.set("pIndex","1");params.set("pSize","100");
+  params.set("ATPT_OFCDC_SC_CODE","B10");params.set("SCHUL_NM",keyword);
+  const response=await fetch(`${SCHOOL_INFO_URL}?${params.toString()}`,{cache:"no-store"});
+  if(!response.ok)throw new Error(`학교 검색 서버 응답 오류 (${response.status})`);
   const data=await response.json();
-  const rows=data.schoolInfo?.[1]?.row||[];
-  if(!rows.length){box.innerHTML='<div class="school-result">검색 결과가 없어요. 학교 이름을 다시 확인해 주세요.</div>';return;}
-  box.innerHTML=rows.map(row=>{
-   const item={name:row.SCHUL_NM||"이름 없음",code:row.SD_SCHUL_CODE,officeCode:row.ATPT_OFCDC_SC_CODE||"B10",address:row.ORG_RDNMA||row.LCTN_SC_NM||"서울특별시"};
-   return `<button type="button" class="school-result" data-school="${encodeURIComponent(JSON.stringify(item))}"><strong>${escapeHTML(item.name)}</strong><br><small>${escapeHTML(item.address)} · ${escapeHTML(row.SCHUL_KND_SC_NM||"학교")}</small></button>`;
-  }).join("");
-  box.querySelectorAll("[data-school]").forEach(button=>button.addEventListener("click",()=>{const school=JSON.parse(decodeURIComponent(button.dataset.school));chooseSchool(school);}));
- }catch(error){box.innerHTML='<div class="school-result">학교 검색에 실패했어요. 잠시 후 다시 시도해 주세요.</div>';toast("학교 정보를 불러오지 못했어요.");}
+  const rows=data.schoolInfo?.[1]?.row || data.schoolInfo?.row || [];
+  if(!rows.length){
+   const message=data.RESULT?.MESSAGE;
+   box.innerHTML=`<div class="school-result">${escapeHTML(message||"검색 결과가 없어요. 학교 이름을 조금 더 정확하게 입력해 주세요.")}</div>`;
+   return;
+  }
+  const unique=new Map();
+  rows.forEach(row=>{
+   const item={name:row.SCHUL_NM||"이름 없음",code:row.SD_SCHUL_CODE,officeCode:row.ATPT_OFCDC_SC_CODE||"B10",address:row.ORG_RDNMA||row.ORG_RDNZC||row.LCTN_SC_NM||"서울특별시",kind:row.SCHUL_KND_SC_NM||"학교"};
+   if(item.code)unique.set(item.officeCode+"_"+item.code,item);
+  });
+  const schools=[...unique.values()];
+  if(!schools.length){box.innerHTML='<div class="school-result">학교 정보에 학교 코드가 없어 선택할 수 없어요.</div>';return;}
+  box.innerHTML=schools.map((item,i)=>`<button type="button" class="school-result" data-index="${i}"><strong>${escapeHTML(item.name)}</strong><br><small>${escapeHTML(item.address)} · ${escapeHTML(item.kind)}</small></button>`).join("");
+  box.querySelectorAll("[data-index]").forEach(button=>button.addEventListener("click",()=>chooseSchool(schools[Number(button.dataset.index)])));
+ }catch(error){
+  console.error("서울 학교 검색 오류:",error);
+  box.innerHTML='<div class="school-result">학교 검색 연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요. 검색어를 두 글자 이상 입력했는지도 확인해 주세요.</div>';
+  toast("학교 검색 연결을 확인해 주세요.");
+ }
 }
 function chooseSchool(school){
  if(!school?.code||!school?.name)return;
@@ -294,6 +325,7 @@ function chooseSchool(school){
  $("schoolCurrent").innerHTML=`선택한 학교: <strong>${escapeHTML(selectedSchool.name)}</strong>`;
  $("schoolResults").classList.remove("show");$("schoolSearch").value="";
  toast(selectedSchool.name+" 선택 완료 ♡");
+ renderBook();renderStats();
  loadMeal($("mealDate").value||todayKST());
 }
 $("schoolSearchBtn").addEventListener("click",searchSchools);
@@ -302,7 +334,6 @@ $("schoolSearch").addEventListener("input",()=>{clearTimeout(schoolSearchTimer);
 document.addEventListener("click",event=>{if(!event.target.closest(".school-search-wrap"))$("schoolResults").classList.remove("show");});
 
 // ── 공통 상태 및 저장 ─────────────────────────────────────
-const $ = id => document.getElementById(id);
 const todayKST = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
 const toYmd = d => d.replaceAll("-","");
 const fromYmd = s => `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
@@ -319,6 +350,9 @@ let personalHearts = loadJSON("dd_personal_hearts",0);
 let myVotes = loadJSON("dd_my_votes_" + selectedSchool.code, selectedSchool.code==="7010073"?loadJSON("dd_my_votes",{}):{});
 let cupWins = loadJSON("dd_cup_wins",0);
 let cupRound = [];
+let cupNextRound = [];
+let cupCurrentPair = [];
+let cupCompleted = false;
 let cupIndex = 0;
 let cupWinner = "";
 let cupMatches = 0;
@@ -349,7 +383,7 @@ async function fetchMeal(ymd){
  return {date:ymd,menus,calorie:row.CAL_INFO||"",nutrition:row.NTR_INFO||"",origin:row.ORPLC_INFO||""};
 }
 async function loadMeal(date){
-   $("mealContent").innerHTML='<div class="empty">급식 정보를 불러오는 중이에요… ✧</div>';
+ $("mealContent").innerHTML='<div class="empty">급식 정보를 불러오는 중이에요… ✧</div>';
  $("mealDate").value=date;
  $("todayLabel").textContent=date===todayKST()?"오늘의 점심":date.replaceAll("-",".")+" 점심";
  try{
@@ -389,6 +423,7 @@ async function addHeart(menu,button){
   saveJSON("dd_my_votes_" + selectedSchool.code,myVotes);
   button.classList.add("done");button.textContent="♥";button.title="이미 하트를 보냈어요";
   personalHearts++;saveJSON("dd_personal_hearts",personalHearts);
+  if(!favorites.includes(menu)){favorites.push(menu);saveJSON("dd_favorites",favorites);}
   toast("하트를 보냈어요! ♡");
   await loadTodayCounts();renderStats();
  }catch(e){
@@ -450,10 +485,25 @@ async function renderCalendar(){
 }
 
 // ── 월간 랭킹 ────────────────────────────────────────────
+$("rankMonth").value=todayKST().slice(0,7);
+async function loadMonthlyRanking(){
+ const month=$("rankMonth").value;if(!month)return;
+ $("monthlyRanking").innerHTML='<div class="empty">이달의 하트 기록을 모으는 중이에요…</div>';
+ const [y,m]=month.split("-").map(Number),days=new Date(y,m,0).getDate(),totals={};
+ for(let d=1;d<=days;d++){
+  const date=`${y}${String(m).padStart(2,"0")}${String(d).padStart(2,"0")}`;
+  try{const counts=await readCounts(date);for(const [name,count] of Object.entries(counts))totals[name]=(totals[name]||0)+(Number(count)||0);}catch{}
+ }
+ const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ $("monthlyRanking").innerHTML=sorted.length?sorted.map(([name,count],i)=>rankHTML(name,count,i,sorted[0][1])).join(""):'<div class="empty">아직 이달의 하트 기록이 없어요.<br>급식 메뉴에 하트를 눌러 첫 기록을 만들어 보세요 ♡</div>';
+}
+$("rankMonth").addEventListener("change",loadMonthlyRanking);
+
+// ── 도감과 통계 ──────────────────────────────────────────
 function allBookMenus(){const counts={};Object.values(knownMeals).forEach(list=>(list||[]).forEach(m=>counts[m]=(counts[m]||0)+1));return Object.entries(counts).sort((a,b)=>b[1]-a[1]);}
 function renderBook(){
  const list=allBookMenus();$("bookCount").textContent=list.length+"개 수집";
- $("bookItems").innerHTML=list.length?list.map(([name,count])=>`<span class="menu-chip">✿ ${escapeHTML(name)} <small>×${count}</small></span>`).join(""):'<div class="empty">아직 도감이 비어 있어요.<br>급식 날짜를 확인하면 메뉴가 자동으로 모여요.</div>';
+ $("bookItems").innerHTML=list.length?list.map(([name,count],i)=>`<span class="menu-chip">✿ ${escapeHTML(name)} <small>×${count}</small></span>`).join(""):'<div class="empty">아직 도감이 비어 있어요.<br>급식 날짜를 확인하면 메뉴가 자동으로 모여요.</div>';
 }
 function renderStats(){
  const list=allBookMenus();$("statBook").textContent=list.length;$("statHearts").textContent=personalHearts;$("statReviews").textContent=reviews.length;$("statCup").textContent=cupWins;
@@ -462,20 +512,32 @@ function renderStats(){
  $("collectionProgress").innerHTML=`<div class="section-note">현재 ${list.length}가지 메뉴를 만났어요.</div><div class="bar" style="height:12px;margin-top:10px"><i style="--w:${Math.min(100,list.length/100*100)}%;width:var(--w)"></i></div>`;
 }
 
-// ── 월드컵 ───────────────────────────────────────────────
+// ── 급식 월드컵 ──────────────────────────────────────────
 function startCup(){
  if(!currentMeal?.menus?.length){$("tournamentArea").innerHTML='<div class="empty">오늘 급식을 먼저 불러와 주세요.</div>';return;}
- cupRound=[...currentMeal.menus].sort(()=>Math.random()-.5);cupIndex=0;cupWinner="";cupMatches=0;
+ cupRound=[...currentMeal.menus].sort(()=>Math.random()-.5);cupNextRound=[];cupCurrentPair=[];cupWinner="";cupMatches=0;cupCompleted=false;
  if(cupRound.length<2){$("tournamentArea").innerHTML='<div class="empty">대결하려면 메뉴가 두 가지 이상 필요해요.</div>';return;}
  renderCupMatch();
 }
-function renderCupMatch(){
- if(cupRound.length===1){cupWinner=cupRound[0];$("tournamentArea").innerHTML=`<div class="empty"><div style="font-size:30px">🏆</div><h2>오늘의 우승 메뉴</h2><h2 style="color:var(--accent);margin:12px">${escapeHTML(cupWinner)}</h2><p>나의 취향 월드컵 우승!</p><button class="btn" onclick="startCup()">다시 하기 ↻</button></div>`;cupWins++;saveJSON("dd_cup_wins",cupWins);renderStats();return;}
- const a=cupRound.shift(),b=cupRound.shift();
- $("tournamentArea").innerHTML=`<div class="kicker" style="text-align:center;margin-bottom:12px">MATCH ${cupMatches+1}</div><div class="match"><button onclick="chooseCup('${escapeAttr(a)}')">♡<br><strong>${escapeHTML(a)}</strong><br><em>선택하기</em></button><span>VS</span><button onclick="chooseCup('${escapeAttr(b)}')">♡<br><strong>${escapeHTML(b)}</strong><br><em>선택하기</em></button></div><p class="section-note" style="text-align:center;margin-top:14px">더 먹고 싶은 메뉴를 골라 주세요.</p>`;
- window._cupPair=[a,b];
+function finishCup(){
+ cupWinner=cupRound[0];
+ if(!cupCompleted){cupWins++;saveJSON("dd_cup_wins",cupWins);cupCompleted=true;}
+ $("tournamentArea").innerHTML=`<div class="empty"><div style="font-size:30px">🏆</div><h2>오늘의 우승 메뉴</h2><h2 style="color:var(--accent);margin:12px">${escapeHTML(cupWinner)}</h2><p>나의 취향 월드컵 우승!</p><button class="btn" onclick="startCup()">다시 하기 ↻</button></div>`;
+ renderStats();
 }
-function chooseCup(name){cupRound.push(name);cupMatches++;renderCupMatch();}
+function renderCupMatch(){
+ if(cupRound.length===1 && cupNextRound.length===0){finishCup();return;}
+ if(cupRound.length<2){
+  if(cupRound.length===1)cupNextRound.push(cupRound.shift());
+  cupRound=cupNextRound;cupNextRound=[];
+  if(cupRound.length===1){finishCup();return;}
+  if(cupRound.length===0){$("tournamentArea").innerHTML='<div class="empty">대결할 메뉴가 더 이상 없어요.</div>';return;}
+ }
+ const a=cupRound.shift(),b=cupRound.shift();cupCurrentPair=[a,b];
+ $("tournamentArea").innerHTML=`<div class="kicker" style="text-align:center;margin-bottom:12px">MATCH ${cupMatches+1}</div><div class="match"><button id="cupA">♡<br><strong>${escapeHTML(a)}</strong><br><em>선택하기</em></button><span>VS</span><button id="cupB">♡<br><strong>${escapeHTML(b)}</strong><br><em>선택하기</em></button></div><p class="section-note" style="text-align:center;margin-top:14px">더 먹고 싶은 메뉴를 골라 주세요.</p>`;
+ $("cupA").addEventListener("click",()=>chooseCup(a));$("cupB").addEventListener("click",()=>chooseCup(b));
+}
+function chooseCup(name){cupNextRound.push(name);cupMatches++;renderCupMatch();}
 
 // ── 리뷰 ─────────────────────────────────────────────────
 function addReview(){
@@ -493,10 +555,26 @@ async function shareMeal(){
  const text=meal?`두근두근 급식실 ♡\n${date} 점심\n${meal.menus.join("\n")}\n총 열량: ${meal.calorie||"정보 없음"}`:`두근두근 급식실 ♡\n${date} 급식 정보를 확인해 보세요!`;
  try{if(navigator.share)await navigator.share({title:"두근두근 급식실",text});else{await navigator.clipboard.writeText(text);toast("급식 정보를 복사했어요!");}}catch(e){if(e.name!=="AbortError")toast("공유를 완료하지 못했어요.");}
 }
-$("themeSelect").addEventListener("change",e=>{document.body.className=e.target.value;saveJSON("dd_theme",e.target.value);});
-const savedTheme=loadJSON("dd_theme","spring");document.body.className=savedTheme;$("themeSelect").value=savedTheme;
-const particleSets={spring:["🌸","✿","୨୧"],summer:["🫧","✧","🌊"],autumn:["🍂","🍁","✧"],winter:["❄️","❅","✧"],christmas:["❄️","🎄","✦"],halloween:["🦇","✦","🎃"]};
+const particleSets={coquette:["🎀","୨୧","♡"],elegant:["✧","♛","✦"],spring:["🌸","✿","୨୧"],summer:["🫧","✧","🌊"],autumn:["🍂","🍁","✧"],winter:["❄️","❅","✧"],christmas:["❄️","🎄","✦"],halloween:["🦇","✦","🎃"],cat:["🐾","🐱","♡"],dog:["🐾","🐶","🦴"]};
+function applyTheme(theme){if(!particleSets[theme])theme="spring";document.body.className=theme;$("themeSelect").value=theme;saveJSON("dd_theme",theme);}
+$("themeSelect").addEventListener("change",e=>applyTheme(e.target.value));
+const savedTheme=loadJSON("dd_theme","spring");applyTheme(savedTheme);
 setInterval(()=>{const set=particleSets[document.body.className]||particleSets.spring;const p=document.createElement("span");p.className="particle";p.textContent=set[Math.floor(Math.random()*set.length)];p.style.left=Math.random()*100+"vw";p.style.fontSize=(12+Math.random()*13)+"px";p.style.animationDuration=(7+Math.random()*7)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),14500);},1150);
+
+// ── 오늘의 한마디 ────────────────────────────────────────
+const quotes=[
+ {ko:"잘했고, 잘하고 있고, 앞으로도 잘할 거야.",en:"You have done well, you are doing well, and you will keep doing well.",es:"Lo has hecho bien, lo estás haciendo bien y seguirás haciéndolo bien.",ja:"よく頑張ったね。今も頑張っているし、これからもきっと大丈夫。"},
+ {ko:"조금 느려도 괜찮아. 너만의 속도로 가면 돼.",en:"It's okay to go slowly. Keep moving at your own pace.",es:"No pasa nada si vas despacio. Sigue a tu propio ritmo.",ja:"ゆっくりでも大丈夫。自分のペースで進もう。"},
+ {ko:"작은 노력도 모이면 멋진 변화가 돼.",en:"Small efforts add up to wonderful changes.",es:"Los pequeños esfuerzos se convierten en grandes cambios.",ja:"小さな努力も積み重なれば、すてきな変化になる。"},
+ {ko:"오늘의 너도 충분히 빛나고 있어.",en:"You are shining just as you are today.",es:"Hoy también brillas tal como eres.",ja:"今日のあなたも、そのままで十分輝いているよ。"},
+ {ko:"완벽하지 않아도 괜찮아. 시작한 것만으로도 멋져.",en:"You don't have to be perfect. Starting is already wonderful.",es:"No tienes que ser perfecta. Empezar ya es algo maravilloso.",ja:"完璧じゃなくてもいい。始めたことだけでもすてきだよ。"}
+];
+let quoteIndex=(new Date(todayKST()+"T12:00:00").getDate()-1)%quotes.length;
+function renderQuote(){const q=quotes[quoteIndex];$("dailyQuote").textContent=q.ko;$("quoteTranslation").textContent=q.en+"\n"+q.es+"\n"+q.ja;}
+function nextQuote(){quoteIndex=(quoteIndex+1)%quotes.length;renderQuote();$("quoteExtra").textContent="오늘의 마음에 닿는 한마디를 골랐어요. ♡";}
+function showMood(){const moods=["오늘은 작은 일에도 스스로 칭찬해 주기 ✿","잠깐 쉬어 가도 괜찮은 날이에요 🫧","호기심을 따라 새로운 걸 배워 보기 ✧","차분하게 하나씩 해내면 충분해요 🌿","좋아하는 음악이나 취미로 기분 전환하기 ♡"];$("quoteExtra").textContent=moods[Math.floor(Math.random()*moods.length)];}
+function showMission(){const missions=["오늘 고마웠던 일 한 가지 떠올리기","새로운 메뉴 하나 도전해 보기","친구에게 따뜻한 말 한마디 건네기","책상이나 가방 한 곳 정리하기","좋아하는 노래 한 곡 듣고 잠깐 쉬기","오늘 해낸 일 하나 적어 두기"];$("quoteExtra").textContent="오늘의 작은 미션 · "+missions[Math.floor(Math.random()*missions.length)]+" ♡";}
+renderQuote();
 
 // ── 시작 ─────────────────────────────────────────────────
 $("schoolCurrent").innerHTML=`선택한 학교: <strong>${escapeHTML(selectedSchool.name)}</strong>`;
