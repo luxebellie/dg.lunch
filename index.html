@@ -382,6 +382,15 @@ Lo has hecho bien, lo estás haciendo bien y seguirás haciéndolo bien.
 </section>
 <section class="panel" id="panel-profile">
  <div class="card"><div class="card-head"><div><div class="kicker">MY MEAL IDENTITY</div><h2>나의 급식 프로필</h2></div><span class="date-pill">MY PAGE</span></div>
+ <div class="card" style="margin-bottom:14px">
+  <div class="kicker">MY USERNAME</div>
+  <h2 style="margin:8px 0">나의 닉네임 ♡</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <input type="text" id="profileNickname" maxlength="16" placeholder="나만의 닉네임을 입력해 주세요" style="flex:1;min-width:150px">
+   <button class="btn" onclick="saveNickname()">저장하기</button>
+  </div>
+  <p class="section-note" id="nicknameMessage">닉네임을 설정해 나만의 하트 기록을 만들어 보세요.</p>
+ </div>
  <div class="profile-card" id="profileCard"><div class="profile-sub">DAILY MEAL JOURNAL</div><h2>나의 작은 급식 기록</h2><div>오늘도 맛있는 순간을 차곡차곡 ✧</div><div class="profile-stats"><div><b id="profileMeals">0</b><span>수집 메뉴</span></div><div><b id="profileHearts">0</b><span>하트</span></div><div><b id="profileReviews">0</b><span>리뷰</span></div></div></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" onclick="shareProfile()">프로필 문구 복사 ↗</button><button class="btn ghost" onclick="showTab('achievements')">내 배지 보기</button></div>
  <p class="section-note" style="margin-top:12px">프로필 통계는 현재 브라우저에 저장된 나의 기록을 기준으로 해요.</p></div>
@@ -489,7 +498,9 @@ async function searchSchools(){
 function chooseSchool(school){
  if(!school?.code||!school?.name)return;
  selectedSchool=school;saveJSON("dd_selected_school",selectedSchool);
- myVotes=loadJSON("dd_my_votes_"+selectedSchool.code,selectedSchool.code==="7010073"?loadJSON("dd_my_votes",{}):{});
+ myVotes = profileNickname
+  ? loadJSON(profileStorageKey(profileNickname, "votes_" + selectedSchool.code), {})
+  : {};
  knownMeals=loadJSON("dd_meal_book_"+selectedSchool.code,{});
  diaryEntries=loadJSON("dd_diary_"+selectedSchool.code,{});
  $("schoolCurrent").innerHTML=`선택한 학교: <strong>${escapeHTML(selectedSchool.name)}</strong>`;
@@ -516,9 +527,18 @@ let calendarCursor = new Date(todayKST()+"T12:00:00");
 let knownMeals = loadJSON("dd_meal_book_"+selectedSchool.code,{});
 let favorites = loadJSON("dd_favorites",[]);
 let reviews = loadJSON("dd_reviews",[]);
-let personalHearts = loadJSON("dd_personal_hearts",0);
-// 하트를 눌렀는지는 이 기기에만 저장하고, 전체 투표 수는 Google Sheets에서 가져옵니다.
-let myVotes = loadJSON("dd_my_votes_" + selectedSchool.code, selectedSchool.code==="7010073"?loadJSON("dd_my_votes",{}):{});
+// 닉네임별 개인 하트 프로필 (이 브라우저 안에서만 구분됩니다)
+let profileNickname = loadJSON("dd_profile_name", "");
+function profileStorageKey(name, type) {
+ return `dd_user_${encodeURIComponent(name.trim())}_${type}`;
+}
+let personalHearts = profileNickname
+ ? loadJSON(profileStorageKey(profileNickname, "hearts"), 0)
+ : 0;
+// 개인 투표 여부는 닉네임과 학교별로 따로 저장하고, 전체 하트 수는 Google Sheets에서 가져옵니다.
+let myVotes = profileNickname
+ ? loadJSON(profileStorageKey(profileNickname, "votes_" + selectedSchool.code), {})
+ : {};
 let cupWins = loadJSON("dd_cup_wins",0);
 let cupRound = [];
 let cupNextRound = [];
@@ -585,6 +605,11 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function escapeAttr(s){return escapeHTML(s)}
 async function addHeart(menu,button){
  if(!currentMeal)return;
+ if(!profileNickname){
+  toast("먼저 프로필에서 닉네임을 설정해 주세요.");
+  showTab("profile");
+  return;
+ }
  const date=toYmd(currentMeal.date);
  const votedToday=myVotes[date]||[];
  // 이미 이 기기에서 투표한 메뉴라면 다시 저장하지 않습니다.
@@ -598,9 +623,10 @@ async function addHeart(menu,button){
   const result=await callSheet({date,menu});
   if(result.ok===false)throw new Error(result.error||"저장 실패");
   myVotes[date]=[...votedToday,menu];
-  saveJSON("dd_my_votes_" + selectedSchool.code,myVotes);
+  saveJSON(profileStorageKey(profileNickname, "votes_" + selectedSchool.code), myVotes);
   button.classList.add("done");button.textContent="♥";button.title="이미 하트를 보냈어요";
-  personalHearts++;saveJSON("dd_personal_hearts",personalHearts);
+  personalHearts++;
+  saveJSON(profileStorageKey(profileNickname, "hearts"), personalHearts);
   if(!favorites.includes(menu)){favorites.push(menu);saveJSON("dd_favorites",favorites);}
   toast("하트를 보냈어요! ♡");
   await loadTodayCounts();renderStats();renderAchievements();renderProfile();
@@ -769,12 +795,36 @@ function renderAchievements(){
  const unlocked=badgeDefinitions.filter(b=>b.test());$("badgeCount").textContent=unlocked.length+" / "+badgeDefinitions.length+"개 달성";
  grid.innerHTML=badgeDefinitions.map(b=>{const yes=b.test();return `<div class="achievement ${yes?"":"locked"}"><div style="font-size:25px">${yes?b.icon:"🔒"}</div><strong>${escapeHTML(b.title)} ${yes?"✓":""}</strong><small>${escapeHTML(b.desc)}</small></div>`}).join("");
 }
+function saveNickname(){
+ const input=$("profileNickname");
+ const name=input.value.trim();
+ if(!name){toast("닉네임을 입력해 주세요!");return;}
+ if(name.length>16){toast("닉네임은 16자 이하로 설정해 주세요.");return;}
+ profileNickname=name;
+ saveJSON("dd_profile_name",name);
+ personalHearts=loadJSON(profileStorageKey(name,"hearts"),0);
+ myVotes=loadJSON(profileStorageKey(name,"votes_"+selectedSchool.code),{});
+ $("nicknameMessage").textContent=name+"님의 개인 하트 프로필이 설정되었어요 ♡";
+ renderProfile();
+ if(currentMeal)renderMeal(currentMeal);
+ toast(name+"님, 환영해요! ♡");
+}
 function renderProfile(){
  if(!$("profileMeals"))return;
- $("profileMeals").textContent=allBookMenus().length;$("profileHearts").textContent=personalHearts;$("profileReviews").textContent=reviews.length;
+ const input=$("profileNickname");
+ const message=$("nicknameMessage");
+ if(input)input.value=profileNickname;
+ if(message)message.textContent=profileNickname
+  ? profileNickname+"님의 개인 하트 프로필 ♡"
+  : "닉네임을 설정해 나만의 하트 기록을 만들어 보세요.";
+ $("profileMeals").textContent=allBookMenus().length;
+ $("profileHearts").textContent=personalHearts;
+ $("profileReviews").textContent=reviews.length;
+ const title=$("profileCard")?.querySelector("h2");
+ if(title)title.textContent=profileNickname?profileNickname+"님의 급식 기록":"나의 작은 급식 기록";
 }
 async function shareProfile(){
- const message=`두근두근 급식실 ♡ 나의 급식 기록\n수집 메뉴 ${allBookMenus().length}개 · 하트 ${personalHearts}개 · 리뷰 ${reviews.length}개\n오늘도 맛있는 순간을 차곡차곡 ✧`;
+ const message=`두근두근 급식실 ♡ ${profileNickname||"나의"} 급식 기록\n수집 메뉴 ${allBookMenus().length}개 · 하트 ${personalHearts}개 · 리뷰 ${reviews.length}개\n오늘도 맛있는 순간을 차곡차곡 ✧`;
  try{await navigator.clipboard.writeText(message);toast("프로필 문구를 복사했어요!");}catch{toast(message);}
 }
 // 다크 모드는 현재 테마 색을 유지하며 명도만 전환합니다.
